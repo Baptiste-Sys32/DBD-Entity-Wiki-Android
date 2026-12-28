@@ -1920,11 +1920,12 @@
       return `0 0 12px ${color}, 0 0 4px ${color}`;
     };
     const DEFAULT_SETTINGS = {
+      settingsVersion: 2,
       themePreference: 'manual',
       manualTheme: 'blood',
       colorMode: 'oled',
       fontSize: 'default',
-      perkDescriptionMode: 'legacy',
+      perkDescriptionMode: 'post95',
       showTemplates: true,
       rarityGlows: true,
       hapticEnabled: true,
@@ -2290,9 +2291,13 @@
       delete rest.navItems;
       delete rest.navItemsCustomized;
       delete rest.homeTiles;
+      // Version 1 saved 'legacy' for everyone, chosen or not. Move it to the current default once.
+      const needsDefaultMigration = rest.settingsVersion !== DEFAULT_SETTINGS.settingsVersion;
       return {
         ...DEFAULT_SETTINGS,
         ...rest,
+        settingsVersion: DEFAULT_SETTINGS.settingsVersion,
+        perkDescriptionMode: needsDefaultMigration || !rest.perkDescriptionMode ? DEFAULT_SETTINGS.perkDescriptionMode : rest.perkDescriptionMode,
         colorMode: rest.colorMode === 'light' ? 'light' : 'oled',
         ownedOnlyGlobal: Boolean(rest.ownedOnlyGlobal),
         progressionTabOrder: ensureOrderedFullSet(rest.progressionTabOrder, PROGRESSION_TABS, DEFAULT_SETTINGS.progressionTabOrder),
