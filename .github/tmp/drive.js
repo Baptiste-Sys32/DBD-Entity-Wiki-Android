@@ -44,8 +44,8 @@ const install=()=>console.log(execSync('java -jar /tmp/apps/bt.jar install-apks 
  sh('am','force-stop',PKG);execSync('adb uninstall '+PKG);install();await launch();shot('first-launch');
  check(await view()==='home','first launch opens Home');check(!(await dialog()),'no notice on first launch');
  // Android's Back button
- await link('view=profile\\&characterId='+A.id);check(await profile()===A.id,'link opens '+A.name);
- await link('view=profile\\&characterId='+B.id);check(await profile()===B.id,'link opens '+B.name);
+ await link('view=profile&characterId='+A.id);check(await profile()===A.id,'link opens '+A.name);
+ await link('view=profile&characterId='+B.id);check(await profile()===B.id,'link opens '+B.name);
  await back();check(await profile()===A.id,'Back returns to the first character');
  await back();check(await view()==='home'&&front(),'Back returns to Home');
  await link('view=killers');await link('view=settings');shot('settings');
