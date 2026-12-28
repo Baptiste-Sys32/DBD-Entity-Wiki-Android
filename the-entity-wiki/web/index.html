@@ -2088,10 +2088,17 @@
         return false;
       }
     };
-    const readDamagedRecords = () => listStorageKeys(DAMAGED_PREFIX).reduce((acc, entry) => {
-      acc[entry.slice(DAMAGED_PREFIX.length)] = localStorage.getItem(entry);
-      return acc;
-    }, {});
+    const readDamagedRecords = () => {
+      const damaged = {};
+      listStorageKeys(DAMAGED_PREFIX).forEach((entry) => {
+        damaged[entry.slice(DAMAGED_PREFIX.length)] = localStorage.getItem(entry);
+      });
+      // No room for a copy: the unreadable text is still in its own record.
+      writeProtectedKeys.forEach((key) => {
+        damaged[`${key}:current`] = localStorage.getItem(key);
+      });
+      return damaged;
+    };
     const describeStorageIncidents = () => {
       const describe = (wanted) => [...storageIncidents]
         .filter(([, incident]) => incident.recovered === wanted)
@@ -2105,7 +2112,7 @@
       if ([...storageIncidents.values()].every((incident) => incident.kept)) {
         lines.push('The unreadable data is kept and goes into your next backup file. See Settings, Data Backup.');
       } else {
-        lines.push('The device has no room for a copy of the unreadable data. New changes to that part are not saved until you free up space and reopen the app.');
+        lines.push('The app has no room for a copy of the unreadable data, so it stays in place and new changes to that part are not saved. To fix this, save a backup file in Settings, Data Backup, then tap Remove Unreadable Data.');
       }
       return lines.join('\n\n');
     };
@@ -12425,12 +12432,26 @@
         if (record.buildId) markBuildUsed(record.buildId);
       };
       const [damagedRecords, setDamagedRecords] = useState(readDamagedRecords);
-      const removeDamagedRecords = useCallback(async () => {
+      const removeDamagedRecords = async () => {
         const confirmed = await appConfirm('Delete the unreadable data from this device? Save a backup file first if you want to keep it.', { title: 'Remove unreadable data', confirmLabel: 'Delete', danger: true });
         if (!confirmed) return;
         listStorageKeys(DAMAGED_PREFIX).forEach((key) => localStorage.removeItem(key));
+        const currentRecords = {
+          [STORAGE_KEYS.settings]: settings,
+          [STORAGE_KEYS.builds]: builds,
+          [STORAGE_KEYS.matches]: matches,
+          [STORAGE_KEYS.progression]: progression,
+          [STORAGE_KEYS.notes]: notes,
+          [STORAGE_KEYS.worldle]: worldleState,
+          [STORAGE_KEYS.lastContext]: matchPrefs
+        };
+        [...writeProtectedKeys].forEach((key) => {
+          writeProtectedKeys.delete(key);
+          if (key in currentRecords) saveToStorage(key, currentRecords[key]);
+          else localStorage.removeItem(key);
+        });
         setDamagedRecords({});
-      }, []);
+      };
       const appBackupPayload = useMemo(() => createAppBackupPayload({
         settings,
         builds,

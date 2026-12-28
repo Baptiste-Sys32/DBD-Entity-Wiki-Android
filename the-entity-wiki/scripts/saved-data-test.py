@@ -89,11 +89,22 @@ SCENARIOS = [
     },
     {
         "label": "damaged record is not overwritten when storage is full",
+        "view": "settings",
+        "native": True,
         "setup": "put('dbd_matches_v1', '[{\"id\":\"m1\"' + ' '.repeat(5000)); fill();",
         "check": """
           await ready();
           await until(() => dialog().includes('no room'), 'the notice');
           check(get('dbd_matches_v1').startsWith('[{"id":"m1"'), 'the damaged record was overwritten');
+          await click('OK');
+          await click('Download Backup File');
+          await until(() => dialog().includes('Backup file saved'), 'the saved message');
+          const text = Object.values(JSON.parse(window.__saved[0].text).damaged)[0];
+          check(text.startsWith('[{"id":"m1"'), 'the damaged text is not in the file');
+          await click('OK');
+          await click('Remove Unreadable Data');
+          await click('Delete');
+          await until(() => get('dbd_matches_v1') === '[]', 'matches to be saved again');
         """,
     },
     {
