@@ -947,6 +947,9 @@
     {
       "id": "b075b4a0-0fcc-4ac8-8ce2-ff46553d6092",
       "name": "Barbecue & Chili",
+      "aliases": [
+        "Barbecue & Chilli"
+      ],
       "owner": "The Cannibal",
       "type": "Killer",
       "description": "A deep bond with The Entity unlocks potential in one's aura reading ability.\n- After hooking a Survivor, all other Survivors' auras are revealed to you for 5 seconds when they are further than 60/50/40 meters from the hook.",
@@ -1494,6 +1497,9 @@
     {
       "id": "f8d54b63-7495-447f-9f0b-a95f72ad174b",
       "name": "Hex: Blood Favor",
+      "aliases": [
+        "Hex: Blood Favour"
+      ],
       "owner": "The Blight",
       "type": "Killer",
       "description": "A Hex that gains The Entity’s favor when blood is spilled.\n\nInjuring a Survivor will call upon The Entity to block pallets from being pulled down within a 24/28/32 meter radius of the Survivor location for 15 seconds.\n\nThe Hex effects persist as long as the related Hex Totem is standing.",
@@ -1683,6 +1689,9 @@
     {
       "id": "40f88098-e449-4bb6-ae4b-320c66c485cf",
       "name": "Deadlock",
+      "aliases": [
+        "No Holds Barred"
+      ],
       "owner": "The Cenobite",
       "type": "Killer",
       "description": "You induce mental suffering by crushing any hope of escape.\n\nAfter a generator is repaired, The Entity blocks the generator with the most progress for 15/20/25 seconds. You see its white aura during this time.",
@@ -1693,6 +1702,9 @@
     {
       "id": "f7d9b1df-b8c2-4280-9b97-8dde8987e521",
       "name": "Hex: Plaything",
+      "aliases": [
+        "Hex: Fortune's Fool"
+      ],
       "owner": "The Cenobite",
       "type": "Killer",
       "description": "A Hex that toys with a victim's suffering.\n\nThe first time you hook a Survivor, they become Cursed and Hex: Plaything activates on a Dull Totem. The Cursed Survivor suffers from the Oblivious status effect until Hex: Plaything is cleansed.\n\nHex: Plaything's totem aura is revealed to the Cursed Survivor when within 24/20/16 meters of it. For the first 90 seconds, only the Cursed Survivor can cleanse the totem.\n\nOblivious prevents Survivors from hearing or being affected by the Killer's Terror Radius.",
@@ -1703,6 +1715,9 @@
     {
       "id": "77b7b655-52e6-41b1-8caf-38d8eab3d0f7",
       "name": "Scourge Hook: Gift of Pain",
+      "aliases": [
+        "Scourge Hook: Weeping Wounds"
+      ],
       "owner": "The Cenobite",
       "type": "Killer",
       "description": "You are the bringer of sweet pain.\n\nAt the start of the trial, 4 random hooks are changed into scourge hooks. You see their auras in white.\n\nWhen a Survivor is unhooked from a scourge hook, they suffer from the Hemorrhage and Mangled status effect for 90 seconds. The first time the Survivor is healed, they suffer a 10/13/16% speed penalty to healing and repairing actions until injured again.\n\nHemorrhage regresses healing progress when not healing, and increases blood trails left by injured survivors. This lasts for a set duration or until fully healed.\n\nMangled increases time required to heal by 25% and lasts for a set duration or until fully healed.",
@@ -3256,7 +3271,8 @@
       "id": "b761a0e2-a9a3-476f-9c81-ca0f0b6e8dc4",
       "name": "Sole Survivor",
       "aliases": [
-        "Sole Survivor"
+        "Sole Survivor",
+        "Down to the Last"
       ],
       "owner": "Laurie Strode",
       "type": "Survivor",
