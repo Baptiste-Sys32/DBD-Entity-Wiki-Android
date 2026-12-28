@@ -27,7 +27,7 @@ The data is at game version 10.3.2, plus the 17 December 2026 balance changes. A
 | Items and add-ons | 1,071 |
 | Offerings | 125 |
 | Cosmetics | 4,515, plus 122 character swaps |
-| Realms | 21, with overhead layouts for every map except Hartshorne Mall |
+| Realms | 21, with overhead layouts for every map |
 | Timeline | 53 releases, from June 2016 to Terrifier |
 | Achievements | 295 to tick off |
 
@@ -82,7 +82,7 @@ Run the debug version from there. Release builds need your own signing key, set 
 
 ## Credits
 
-- [Hens333](https://hens333.com) for the map layouts
+- [Hens333](https://hens333.com) for the map layouts, drawn by Lethia and diesermerlin
 - [Otzdarva](https://otzdarva.com) for community builds and add-on tier lists
 - [Dead by Daylight Wiki](https://deadbydaylight.wiki.gg) and [dbd.tricky.lol](https://dbd.tricky.lol) for game data and images
 - The Steam community for map layout guides

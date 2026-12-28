@@ -1,12 +1,14 @@
 var CHANGELOG = [
   {
-    "version": "5.36.0",
+    "version": "5.36.1",
     "date": "December 28, 2026",
     "changes": [
       "UPDATE : Synced Dead by Daylight 10.3.1 and 10.3.2 bug fixes: Best Gift Ever Flashlight effect now triggers on pallet-stuns only, Terrifier Bag of Toys cooldown is 8 seconds, Deadliness limit maximum is 5, Flail can hit multiple Survivors, Endurance no longer prevents Torture, Duct Tape cooldown reduction is 3 seconds",
       "UPDATE : Applied Live Balance tuning up to December 17 (10.3.2b): Legion Feral Frenzy speed 5.4 m/s with 14 second recharge, Judgment Zealous lasts 45 seconds and Divine Light cooldown is 7 seconds, Mastermind Virulent Bound speed 15 m/s with 0.55 second infection cooldown reduction, Wraith terror radius 24m with 1.1 second uncloak burst, Skull Merchant drone rotation 120, Hindered and Killer Instinct 4 seconds, Disabled duration 20 seconds, Disabled drone recall removed",
       "UPDATE : Added Scooby-Doo collection cosmetics (5 outfits and 15 pieces with local images) plus character swaps for Thing from the Stars and Grave Robber",
       "UPDATE : Added 222 cosmetics, 4 items and 2 offerings from the current game data, with local images",
+      "NEW : Added the Hartshorne Mall layout, and newer drawings for Freddy Fazbear's Pizza, Fallen Refuge and Disturbed Ward",
+      "FIX : Greenville Square and Fallen Refuge cards show the right images",
       "UPDATE : Refreshed community tier lists and builds, including The Terrifier",
       "FIX : Restored line breaks and spacing in perk, item, offering and addon descriptions",
       "FIX : Merged 150 duplicate cosmetic entries and corrected 25 outfit rarities",

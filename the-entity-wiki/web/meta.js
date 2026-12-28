@@ -1,5 +1,5 @@
 var META = {
-  "appVersion": "5.36.0",
+  "appVersion": "5.36.1",
   "gameVersion": "10.3.2",
   "lastSynced": "December 28, 2026",
   "contact": {
