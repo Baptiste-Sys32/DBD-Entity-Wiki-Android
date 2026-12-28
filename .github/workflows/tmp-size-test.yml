@@ -24,8 +24,9 @@ jobs:
           cd android && chmod +x gradlew && ./gradlew bundleDebug -q
           ls -l app/build/outputs/bundle/debug/
           curl -sSLo /tmp/bt.jar https://github.com/google/bundletool/releases/download/1.18.1/bundletool-all-1.18.1.jar
+          mkdir -p ~/.android; [ -f ~/.android/debug.keystore ] || keytool -genkeypair -keystore ~/.android/debug.keystore -storepass android -keypass android -alias androiddebugkey -dname CN=Debug -keyalg RSA -validity 1000
           java -jar /tmp/bt.jar build-apks --bundle=app/build/outputs/bundle/debug/app-debug.aab --output=/tmp/app.apks
-          echo "DOWNLOAD SIZE:"; java -jar /tmp/bt.jar get-size total --apks=/tmp/app.apks --modules=_ALL_
+          echo "DOWNLOAD SIZE:"; java -jar /tmp/bt.jar get-size total --apks=/tmp/app.apks --modules=_ALL_; unzip -l /tmp/app.apks
       - run: echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm.rules && sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
       - uses: reactivecircus/android-emulator-runner@v2
         with:
