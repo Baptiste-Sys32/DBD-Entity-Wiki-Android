@@ -1,11 +1,8 @@
 [
   {
-    "version": "5.35.0",
+    "version": "5.36.0",
     "date": "December 28, 2026",
     "changes": [
-      "UPDATE : Synced Dead by Daylight 10.3.0 Terrifier chapter: new Killer The Terrifier, new Survivor Sienna Shaw, new map Hartshorne Mall in new realm The Subdivisions, 6 new perks, Bag of Toys power with 20 addons",
-      "UPDATE : Applied 10.3.0 perk reworks: Dark Sense token system, Calm Spirit, Dark Arrogance, Scourge Hook: Monstrous Shrine, Ravenous, Slippery Meat and Whispers",
-      "NOTE : Hartshorne Mall ships without overhead layouts; no layout source covers the new map yet",
       "UPDATE : Synced Dead by Daylight 10.3.1 and 10.3.2 bug fixes: Best Gift Ever Flashlight effect now triggers on pallet-stuns only, Terrifier Bag of Toys cooldown is 8 seconds, Deadliness limit maximum is 5, Flail can hit multiple Survivors, Endurance no longer prevents Torture, Duct Tape cooldown reduction is 3 seconds",
       "UPDATE : Applied Live Balance tuning up to December 17 (10.3.2b): Legion Feral Frenzy speed 5.4 m/s with 14 second recharge, Judgment Zealous lasts 45 seconds and Divine Light cooldown is 7 seconds, Mastermind Virulent Bound speed 15 m/s with 0.55 second infection cooldown reduction, Wraith terror radius 24m with 1.1 second uncloak burst, Skull Merchant drone rotation 120, Hindered and Killer Instinct 4 seconds, Disabled duration 20 seconds, Disabled drone recall removed",
       "UPDATE : Added Scooby-Doo collection cosmetics (5 outfits and 15 pieces with local images) plus character swaps for Thing from the Stars and Grave Robber",
@@ -13,7 +10,22 @@
       "UPDATE : Refreshed community tier lists and builds, including The Terrifier",
       "FIX : Restored line breaks and spacing in perk, item, offering and addon descriptions",
       "FIX : Merged 150 duplicate cosmetic entries and corrected 25 outfit rarities",
+      "FIX : Builds, matches and progress are safer: if saved data gets damaged, the app goes back to the last good copy",
+      "FIX : Download Backup File now saves a file on Android",
+      "NEW : If Google backup is on for your phone, it now includes your builds, matches and settings",
+      "FIX : Perks show their current text by default",
+      "FIX : Back now returns to the page you came from, and closes open windows first",
+      "UPDATE : Much smaller download",
       "NOTE : Bone Chill event is live until January 5, 2027 and Chaos Shuffle returns January 12-19, 2027"
+    ]
+  },
+  {
+    "version": "5.35.0",
+    "date": "November 25, 2026",
+    "changes": [
+      "UPDATE : Synced Dead by Daylight 10.3.0 Terrifier chapter: new Killer The Terrifier, new Survivor Sienna Shaw, new map Hartshorne Mall in new realm The Subdivisions, 6 new perks, Bag of Toys power with 20 addons",
+      "UPDATE : Applied 10.3.0 perk reworks: Dark Sense token system, Calm Spirit, Dark Arrogance, Scourge Hook: Monstrous Shrine, Ravenous, Slippery Meat and Whispers",
+      "NOTE : Hartshorne Mall ships without overhead layouts; no layout source covers the new map yet"
     ]
   },
   {
