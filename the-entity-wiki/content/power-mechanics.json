@@ -142,10 +142,10 @@
   "the_judgment_950": {
     "powerName": "Will of the Gods",
     "mechanics": [
-      "Hold the Power button to control a column of Divine Light, then cast it forward to damage and inflict Heresy",
+      "Hold the Power button to control a column of Divine Light, then cast it forward to damage and inflict Heresy; Divine Light has a 7-second cooldown",
       "The longer Divine Light is controlled, the shorter the cast delay and the longer the cast duration; near-misses reveal Killer Instinct; cast column control is retained for 0.6s while Zealous",
       "Heretics (survivors with Heresy) suffer special skill checks while repairing and can be sent to the Exile from the Dying State; liberated Exiles respawn at least 32m away with 1s of Divine Light immunity",
-      "Exiling a Heretic triggers Zealous for 30 seconds, increasing Divine Light's size, cast duration, and control window",
+      "Exiling a Heretic triggers Zealous for 45 seconds, increasing Divine Light's size, cast duration, and control window",
       "Survivors repent at Shrines of Judgment to remove Heresy or rescue the Exiled, and taunting The Judgment inflicts Heresy"
     ]
   },

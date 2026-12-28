@@ -226,7 +226,7 @@ var TIMELINE_DATA = {
       "survivors": [
         {
           "id": "bill",
-          "name": "William 'Bill' Overbeck",
+          "name": "William \"Bill\" Overbeck",
           "fogEntry": "A Vietnam veteran who fought through the zombie apocalypse with his group of survivors. When they were cornered by tanks, Bill sacrificed himself to save the others. As he fell, the fog claimed the old soldier for another fight.",
           "licensed": true
         }
@@ -368,7 +368,8 @@ var TIMELINE_DATA = {
       "survivors": [
         {
           "id": "tapp",
-          "name": "David Tapp",
+          "name": "Detective Tapp",
+          "realName": "David Tapp",
           "fogEntry": "Obsessed with catching the Jigsaw Killer, Detective Tapp lost everything—his partner, his career, his sanity. While pursuing a lead in an abandoned building, he found himself in one of Jigsaw's traps. The fog claimed him before he could find escape.",
           "licensed": true
         }
@@ -519,7 +520,7 @@ var TIMELINE_DATA = {
       "survivors": [
         {
           "id": "ash",
-          "name": "Ash Williams",
+          "name": "Ashley J. Williams",
           "fogEntry": "The chainsaw-handed, wise-cracking Deadite slayer was fighting evil like any other day. But when a portal opened that wasn't his usual nightmare, Ash found himself in a new realm of terror. Groovy... but also deeply annoying.",
           "licensed": true
         }
@@ -1367,7 +1368,7 @@ var TIMELINE_DATA = {
         },
         {
           "id": "michonne",
-          "name": "Michonne",
+          "name": "Michonne Grimes",
           "fogEntry": "A warrior who survived the apocalypse wielding a katana, Michonne had lost everything and rebuilt. When the fog took her, she found herself facing terrors that even the walkers couldn't prepare her for.",
           "licensed": true
         }

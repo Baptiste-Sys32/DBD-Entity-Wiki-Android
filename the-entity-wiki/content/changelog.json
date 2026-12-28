@@ -7,8 +7,11 @@
       "UPDATE : Applied 10.3.0 perk reworks: Dark Sense token system, Calm Spirit, Dark Arrogance, Scourge Hook: Monstrous Shrine, Ravenous, Slippery Meat and Whispers",
       "NOTE : Hartshorne Mall ships without overhead layouts; no layout source covers the new map yet",
       "UPDATE : Synced Dead by Daylight 10.3.1 and 10.3.2 bug fixes: Best Gift Ever Flashlight effect now triggers on pallet-stuns only, Terrifier Bag of Toys cooldown is 8 seconds, Deadliness limit maximum is 5, Flail can hit multiple Survivors, Endurance no longer prevents Torture, Duct Tape cooldown reduction is 3 seconds",
-      "UPDATE : Applied Live Balance backend tuning (10.3.2a): Judgment Zealous lasts 30 seconds and Divine Light cooldown is 8 seconds, Legion Feral Frenzy speed 5.6 m/s with 13 second recharge, Mastermind Virulent Bound speed 15 m/s with 0.75 second infection cooldown reduction, Wraith terror radius 24m with 1.1 second uncloak burst, Skull Merchant drone rotation 120, Disabled duration 20 seconds, Hindered 3 seconds, hack maximum 10 seconds, Disabled drone recall removed",
+      "UPDATE : Applied Live Balance tuning up to December 17 (10.3.2b): Legion Feral Frenzy speed 5.4 m/s with 14 second recharge, Judgment Zealous lasts 45 seconds and Divine Light cooldown is 7 seconds, Mastermind Virulent Bound speed 15 m/s with 0.55 second infection cooldown reduction, Wraith terror radius 24m with 1.1 second uncloak burst, Skull Merchant drone rotation 120, Hindered and Killer Instinct 4 seconds, Disabled duration 20 seconds, Disabled drone recall removed",
       "UPDATE : Added Scooby-Doo collection cosmetics (5 outfits and 15 pieces with local images) plus character swaps for Thing from the Stars and Grave Robber",
+      "UPDATE : Added 222 cosmetics, 4 items and 2 offerings from the current game data, with local images",
+      "UPDATE : Refreshed community tier lists and builds, including The Terrifier",
+      "FIX : Restored line breaks and spacing in perk, item, offering and addon descriptions",
       "NOTE : Bone Chill event is live until January 5, 2027 and Chaos Shuffle returns January 12-19, 2027"
     ]
   },
