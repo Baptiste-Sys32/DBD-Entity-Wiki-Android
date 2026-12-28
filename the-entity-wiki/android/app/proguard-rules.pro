@@ -2,6 +2,7 @@
 # Keep the custom Capacitor plugin and its bridge annotations so R8 full-mode
 # upgrades cannot strip the JS bridge.
 -keep class com.theentity.wiki.CosmeticsAssetPackPlugin { *; }
+-keep class com.theentity.wiki.BackupFilePlugin { *; }
 -keepattributes *Annotation*
 -keep class com.getcapacitor.** { *; }
 
