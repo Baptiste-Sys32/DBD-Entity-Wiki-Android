@@ -2,6 +2,7 @@ name: Temp release test
 on:
   push:
     branches: [claude/project-thread-4gr17f]
+concurrency: { group: tmp-release, cancel-in-progress: true }
 permissions:
   contents: read
 jobs:
@@ -12,7 +13,7 @@ jobs:
       matrix:
         include:
           - { name: new, ref: '' }
-          - { name: old, ref: be9edfb }
+          - { name: old, ref: be9edfb4ab6c6dacf3ef65a488749309654ba535 }
     steps:
       - uses: actions/checkout@v4
         with: { path: tools }
