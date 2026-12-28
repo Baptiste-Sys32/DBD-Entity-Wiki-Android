@@ -400,6 +400,15 @@ var DATABASE = {
       "difficulty": "veryhard",
       "image": "dbd_images/killers/k44_thejudgment_portrait.png",
       "lore": "Recovered Fragments from the Arbiters’ Book of Letters: “Would you be counted among the heretics cleansed from this world? Or do you aspire to prove yourself to Judgment time and again, as we have proved ourselves? Then heed well these words, for their collective wisdom have saved us and, we pray, will save us still each time It returns.” (I Barbarians, ch. 3) “Some of you ask, ‘What was life before Judgment?’ Those old enough to remember dare not tell, but know that the world called Terra Primus was rife with sin and heresy. The faithless built great and terrible monuments to themselves, cities reaching into the sky, ships that pierced the heavens, and unholy machines that reached across worlds. The rulers of Terra Primus elevated themselves as gods, and in their wisdom, the Celestials sent Judgment so that we may see the error of our ways and suffer for it.” (Truths Revealed, ch. 5) “Do not seek to return to the old ways, for the towers and technologies of Terra Primus were heresy.” (Laws from Beyond, ch. 15) “Remember the settlement of Dend. Remember Lucia the Mother, who offered up her babe to Judgment and declared “great Celestial, bear witness to my devotion!” and plunged the knife into her only child. Judgment brought its light upon the people of Dend regardless, as punishment for sacrificing the innocent.” (I Barbarians, ch. 11) “Build only that which allows you to live. Sow only that which is needed to eat. To do more than this is heresy and must be punished.” (Laws from Beyond, ch. 1) “Remember that even the one who built the first shrine to Judgment was burned in Its light. Of all in the encampment, the only one spared was Koenrad the Pious, who pierced his hands upon the shrine.” (I Barbarians, ch. 12) “To worship is to suffer. Do not forget your worship but refrain from overindulging. The extent to which you must suffer is for you to discover. Anything more or less is heresy and must be punished.” (Laws from Beyond, ch. 2) “Some of you ask of the Celestials, saying ‘What is their nature? What is the order of their echelon?’ Know that their nature is unknowable, that their order is the ultimate order. Know that Judgment is the favorite of the echelon, that It represents all that is right and just across all time and all worlds.” (Truths Revealed, ch. 2) “Do not seek answers outside of Judgment, for any deviation from the will of the Gods is heresy and must be punished.” (Laws from Beyond, ch. 5) “Remember Gerhardt the Blind, who tore out his own eyes as testament to the trust he placed in Judgment. Gerhardt proved himself worthy and his death from old age was a gift from Judgment. But remember also those who followed in his example and tore out their own eyes. They were burned in Judgment’s light, as punishment for their bare-faced imitation.” (II Barbarians, ch. 7) “Fear is faith. Fear is love for Judgment. To live a life without fear is heresy, and must be punished.” (Laws from Beyond, ch. 5) “Some of you ask, ‘Why does Stardotter the Deceiver prosper? She builds beyond what is needed and stores food and wealth. She does not worship, she seeks answers in the stars. Why do her repeated heresies go unpunished while we starve and strive to see our siblings, spouses, and children burn in Judgment’s light?’ Know that Stardotter the Deceiver lives so that we may punish her, and all who follow her. This is the greatest test of our worthiness, and Judgment permits us to live so that we may triumph over her.” (Truths Revealed, ch. 3) “Look to your neighbors, and see that they are righteous in word and action. Granting mercy to heretics is itself heresy, and must be punished.” (Laws from Beyond, ch. 8) “Remember Ragnar the Traitor. Once a proud hunter of heretics, she abandoned The Arbiters and sought protection under the shadow of Stardotter the Deceiver. Protection she did not find, for when Judgment returned the following year, Ragnar was destroyed in Its light.” (III Barbarians, ch. 6) “Turn your ears away from those who followed the Deceiver. Ignore tales of black fog or dark shadows. Punish those who would talk of the Deceiver triumphing over Judgment. Engaging with the enemy’s lies is heresy and must be punished.” (Laws from Beyond, ch. 3) “Let these be the last words of The Arbiters. Judgment has not returned in twelve winters, not since It destroyed Stardotter the Deceiver. But even though our God is gone, and the heretics who call themselves Auroran have brought us low, we will never waver in our devotion. Judgment will surely return, and we will be remembered as the ones who remained faithful. It is our grim responsibility, for our children, and for our children’s children, to fight against heresy and create a new world in Judgment’s image.” (Final Testament, ch. 11)"
+    },
+    {
+      "id": "character-k45",
+      "name": "The Terrifier",
+      "realName": "The Terrifier",
+      "power": "The Terrifier is a sadist who has many creative ways to torture his victims.\n\nHis personal perks, Laughingstock, Kill Spree, and Funny Business weaken Survivors as Generators are repaired, add the ability to kill Survivors in the late-game, and introduce an element of surprise when damaging Generators.",
+      "difficulty": "intermediate",
+      "image": "dbd_images/killers/k45_theterrifier_portrait.png",
+      "lore": "It started with grease paint and makeshift weaponry. Though he looked ready for the circus, Art the Clown’s intentions were betrayed by his piercing eyes and toothy smile. This was a killer, sadistic and silent. The coming hours would be a masterclass in human suffering. A hacksaw cut through the flesh and bone of a woman hung upside-down, conscious, screaming as she split in two. Another was skinned alive, her bare chest peeled away, worn by Art as he went on the hunt. And then, Victoria—her face torn and eaten as she lay on cold concrete, the police arriving too late to save her from horrible disfigurement. As the officers trained their guns on Art, he had one last joke to play. He turned to them, gun in mouth, and pulled the trigger. It should have been over. A serial killer's fifteen minutes of fame come to an end. But something brought him back. Something inhuman. A demon. Art's murder spree continued. He soon came upon Sienna Shaw but rather than kill her, he worked at breaking her down. He murdered everyone around her and abducted her younger brother, Jonathan, taking him to the closed fairgrounds. What should have been another two corpses became a battle, with Sienna finally decapitating Art and saving her brother. Art wouldn't die so easily. His demonic companion possessed Victoria and gave birth to Art's reanimated head. As he was reunited with his body, he returned to his hideout and fell into a deep rest for five years. He awoke with the same sadistic urges, within minutes ripping the flesh from a man's head until one ferocious tug tore it completely from its skull. While revenge on Sienna was his goal, Art made sure to enjoy himself along the way. Wielding a chainsaw, he broke up an intimate shower between two students, keeping them alive as he carved up their naked bodies. When he finally came for Sienna, he surprised her with the corpse of her uncle, crucified on the kitchen wall. Tear-streaked and panicked, she ran to check on her cousin but Art intercepted her with a mallet. As he smashed it into her head, a black fog rose at his feet. He saw blood dripping from bodies impaled on meat hooks. Heard the tortured screams of those writhing in agony. And then he saw them—the victims that would never die, that would feel pain again and again. Tortured. Forever. He laughed, silently, unable to compose himself. Each time he straightened up, he saw more of them, stabbed, bludgeoned, burned. His fits of laughter started over again. It was a grand comedy. And he would be the star."
     }
   ],
   "survivors": [
@@ -834,6 +843,14 @@ var DATABASE = {
       "difficulty": "intermediate",
       "image": "dbd_images/survivors/S54_AuroraStardotter_Portrait.png",
       "lore": "Excerpts from The Queen Rylan Book of the Reformed Aurorans: “And so, at the center of Ultracapitalis, the Council decreed that Aurora Stardotter and the captive Searchers would be put to death. They were brought in chains to a grand festival and subjected to Inquisition for the people’s amusement. With bloodied hands, the Council vowed all Searchers would one day be destroyed, just as the First Searcher was destroyed long ago. But as the executions began, a great calamity descended upon Ultracapitalis, and Its name among the Celestials was Judgment. And Judgment said, ‘You who reign over Terra Primus have dared seek the power of the Gods, and you who follow have let them. Thus you have all been judged!’ And from Judgment came a great beam of light that tore the city asunder. The dataplexes and preon streams were eradicated, and the sentio-circuitry of the people fell dormant. The Council was struck down in the burning light, as were children, and mothers, and Searchers alike. From the destruction emerged Aurora, and she beheld ruin where Ultracapitalis had stood. And so, she sought the last of the Searchers, for they had been her family since she renounced mother and father and took on the name of Stardotter.” (Marika's Declaration, 9:14-20) “Along her path lay many dead, some felled by Judgment, others slain by barbarians who fought for land and bread. Seeking shelter within a cave, Aurora discovered eight wretches she had once known as Searchers. She said, ‘Upon your feet, Searchers! Would your souls dim while the stars yet shine? Bring unto me your telereceptor, that I may look upon the cosmos.’ And her keen eye beheld the prophecies of the heavens, and she guided the Searchers to sweet waters and steep hills.” (Sang Legat, 4:10) “With the passing of years, Judgment would return many times over to raze Terra Primus, shattering the land and drying the rivers. Yet by Aurora's gaze, studying the revelations of the stars, the settlement of Stellanatis endured. The tribes of the wastes were less fortunate, and suffering led to greater savagery. All coveted the fruits of Stellanatis, yet none more than the Arbiters who revered Judgment and killed in Its name, not from faith but from craven fear. The Arbiters struck at Stellanatis many times. Some they slew, others they enslaved. Yet Aurora refused to bow to such malice. Through her telereceptor, she foresaw the Arbiters’ schemes in the cosmos and when they next marched to Stellanatis, they found Aurora alone before them and many weapons pointed to their backs. Defeated, they fled to the wastes, for they could not stand against the woman who walked with fate.” (Larichus, 10:1-5) “In time, the tribes of the wastes saw their folly, for they had lost more than they could bear. And so, their leaders came to the gates of Stellanatis, cast down their weapons, and begged Aurora for salvation. And out of great mercy, Aurora welcomed the tribes, and made them as one. The people were filled with faith, and in her name they called themselves Aurorans.” (Transgressions, 5:12) “For many seasons, the land knew peace, until Judgment returned and struck the walls of Stellanatis until there were great hills of dust in their place. Aurora cast herself before the Celestial and said, ‘Deliver these people from your wrath, for it is I they follow. Judge me, for I would climb to the heavens and cleanse the Celestials in a sea of fire.’ In the face of this defiance, Judgment declared, ‘Your people are a rot upon the universe, protected by your hand. Your sentence is exile, and in your absence, your people shall lay waste to all that you have built, and they shall drown in the blood they shed upon their kin.’ And Judgment struck Aurora with blinding light, and in the place she once stood was nothing, and the people fell to their knees and wept for their lost savior. Yet as Aurora’s shout lingered, it brought forth a great cloud of Darkest Shadow. Judgment cried in fear and though It tried to escape, Darkest Shadow took hold and grew until a black tower stood above Stellanatis, and when it drew away, Judgment was no more.” (Kelglen's Declaration, 14:11-15) “The Aurorans rejoiced, for finally they were free from Judgment. They wandered the lands, proclaiming that though Aurora was exiled, they would follow the example of her Darkest Shadow: all who opposed the Aurorans would be consumed by black smoke. First they set the Arbiters upon the flames, and then the unbelievers also, so that Aurora might return to a world made pure. Such is the path of Aurora Stardotter. Such is the path of Darkest Shadow.” (Marika's Declaration, 25:6)"
+    },
+    {
+      "id": "character-s55",
+      "name": "Sienna Shaw",
+      "role": "Survivor",
+      "difficulty": "intermediate",
+      "image": "dbd_images/survivors/S55_SiennaShaw_Portrait.png",
+      "lore": "Sienna Shaw could not remember a day without a dark thought. Not since her father died. One of his drawings was her lone source of comfort. A Valkyrie warrior illustrated in her likeness. She recreated the Valkyrie’s battle armor for a Halloween party, including the sword her father had left her. The night she finished the costume, Sienna dreamed of a garish set. Like an old kid’s show. The host sang a cheerful tune. Drop on by the Clown Cafe! Children frolicked. Art The Clown, the serial killer that once terrorized Miles County, emerged. He reached into his bag of tricks. Next came gunfire. Screams. Gurgling. Dead little hands. Sienna dragged herself across glass. Art aimed his flamethrower. She smelled fuel. Charred skin. The clown grinned. In his eyes was the sickest pleasure. Sienna woke. Her angel wings were ablaze. Yet the sword was unscathed. Shaken but undeterred, she sought replacement wings at the costume shop. As she approached the counter, someone sidled up beside her. It was exactly like her nightmare. The same jumpsuit. The same twisted grin. But Art was dead. It was just a dumbass in a costume. Exactly like the one Jonathan was hellbent on wearing. Jonathan. Her brother's obsession with that maniac was disturbing, but she chalked it up to the grieving process and brushed off his warnings of Art's return. The plan was to meet Allie and Brooke at the venue. Doing her best to ignore the rising dread, Sienna hit the dance floor. It felt good to let loose. Almost too good. She did not feel herself. Something was off. She opened her eyes to a horrid sight. A pale little girl, face contorted with sadistic glee. She left in a panic. On the drive home, Jonathan called. He was stranded at an abandoned carnival. It was there that Art and his demonic accomplice sprung their trap. A brutal battle ensued, ending when Sienna swung her blade clean through the smirking bastard’s neck. Though she emerged victorious, it was Art that struck the deepest wound. Her friends were dead. Her mother was dead. Cruelly. Gruesomely. Maimed with vicious glee. Sienna spent the next five years in a psychiatric facility. Emerging for the holidays, she reunited with her aunt Jessica, uncle Greg, and cousin Gabbie. The facade of normalcy was short lived. Art had returned with a bang. She awoke one night to raised voices. Her aunt and uncle arguing. Their darkened words were so unlike them. Realization dawned as she crept down the stairs. Thud. From the living room. It was Art. Lovingly placing the finishing touches on his decoration. Uncle Greg, decapitated, eviscerated, and crucified. Sienna raced to find Gabbie. Art was faster. His mallet struck her skull with a sickening crunch. A sudden vision overtook her. She was back at The Clown Cafe. There were no children this time. No host singing madly on. Only a man with shattered glasses. Impaled by something hideous, inexplicable. Before him stood a hook, encircled by spiderlike tendrils of black fog. She screamed as the fog crept toward her. In the distance, a playful horn set crows to flight."
     }
   ],
   "perks": [
@@ -871,7 +888,7 @@ var DATABASE = {
       "type": "Killer",
       "description": "You get excited in anticipation of hooking your prey.\n\nWhile transporting a body, your Terror Radius is increased by 12 meters and you have 6/12/18% Haste.\n\nHaste increases Killer movement speed.",
       "image": "dbd_images/perks/IconPerks_agitation.png",
-      "descriptionPost95": "While carrying a Survivor: - You gain 6/12/18% Haste. - Your Terror Radius is 12m larger."
+      "descriptionPost95": "While carrying a Survivor: - You gain 14/16/18% Haste. - Your Terror Radius is 12m larger."
     },
     {
       "id": "7c61d214-5247-405b-80d6-2ddf7e9d7ad1",
@@ -961,7 +978,7 @@ var DATABASE = {
       "type": "Killer",
       "description": "Unlocks potential in one's aura reading ability. Each time a generator is fully repaired, Survivors within 16 meters of the completed generator will be revealed for 5 seconds.\n\nWhen the last generator is fully repaired, all the Survivors' auras are revealed for 5/7/10 seconds.",
       "image": "dbd_images/perks/IconPerks_bitterMurmur.png",
-      "descriptionPost95": "Whenever a Generator is completed, you see the Auras of Survivors within 16m of it for 5s. When all Generators are completed, you see the Auras of all Survivors for 5/7/10s."
+      "descriptionPost95": "Whenever a Generator is completed, you see the Auras of Survivors within 20m of it for 10s. When all Generators are completed, you see the Auras of all Survivors for 16/18/20s."
     },
     {
       "id": "c56e61f3-0d14-46d0-86d9-7a0207a309e8",
@@ -988,7 +1005,7 @@ var DATABASE = {
       "type": "Survivor",
       "description": "It’s as if a latent part of yourself has awakened. You feel like you can reach out beyond yourself for assistance.\n\nWhen you or the Obsession are injured, you both see each other's auras.\n\nAfter completing a healing action on the Obsession, or having the Obsession complete a healing action on you, you both gain a 5/6/7% Haste status effect until no longer within 16 meters of each other.\n\nReduces the odds of being the Obsession.\n\nIf you are the Obsession, this perk deactivates.\n\nThe Killer can only be obsessed with one Survivor at a time.\n\nHaste increases Survivor movement speed.",
       "image": "dbd_images/perks/IconPerks_bloodPact.png",
-      "descriptionPost95": "While you are not the Obsession: - While you or the Obsession are injured, you see each other's Auras. - Whenever you finish healing the Obsession, or they finish healing you, while within 16m of each other, you both gain 5/6/7% Haste. When the trial starts, you are less likely to be the Obsession."
+      "descriptionPost95": "While you are not the Obsession: - While you or the Obsession are injured, you see each other's Auras. - Whenever you finish healing the Obsession, or they finish healing you, while within 16m of each other, you both gain 5/6/7% Haste. While you are the Obsession, if you are hooked another Survivor becomes the Obsession. When the trial starts, you are less likely to be the Obsession."
     },
     {
       "id": "416727d0-e932-4c3d-9668-55ae8b17be7b",
@@ -1024,7 +1041,7 @@ var DATABASE = {
       "type": "Killer",
       "description": "To capture your prey, you must first extinguish their hope.\n\nWhenever you snuff a Boon Totem, the totem is destroyed instead.\n\nWhen you destroy a Boon Totem this way, the auras of all Survivors inside the Boon Totem range are revealed to you for 6/7/8 seconds.",
       "image": "dbd_images/perks/IconPerks_shatteredHope.png",
-      "descriptionPost95": "Whenever you snuff a Boon Totem: - You see the Auras of all Survivors within its range for 6/7/8s. - It is destroyed."
+      "descriptionPost95": "Whenever you snuff a Boon Totem, it is destroyed. Whenever a Totem is blessed, cleansed or destroyed: - Dull Totems are blocked for 16/18/20s. - Hex Totems are blocked for 16/18/20s. - You see the Auras of Boon Totems for 16/18/20s."
     },
     {
       "id": "765775d3-949e-47fe-b752-55b5abef864c",
@@ -1096,7 +1113,7 @@ var DATABASE = {
       "type": "Survivor",
       "description": "Animals seem to trust you as they often stay calm in your presence.\n\n- Reduces chances of alerting woodland creatures by 100%.\n- Allows you to overcome the urge to scream.\n- Allows you to open chests and cleanse/bless Totems silently, but at 40/35/30% reduced speed.",
       "image": "dbd_images/perks/IconPerks_calmSpirit.png",
-      "descriptionPost95": "You do not scare Crows or scream. You bless and cleanse Totems, and unlock Chests silently, but 40/35/30% slower."
+      "descriptionPost95": "You do not scare Crows or scream. You bless and cleanse Totems, and unlock Chests silently, and 23/24/25% faster."
     },
     {
       "id": "48e14117-8981-4d95-8429-3d17e54c13d1",
@@ -1150,7 +1167,7 @@ var DATABASE = {
       "type": "Survivor",
       "description": "Unlocks potential in one's aura reading ability.\n\nEach time a generator is completed, Dark Sense activates.\n\nWhile Dark Sense is active, the Killer entering a 24-meter radius around you reveals their aura for 5/7/10 seconds.\n\nOnce the aura's duration expires, Dark Sense deactivates.",
       "image": "dbd_images/perks/IconPerks_darkSense.png",
-      "descriptionPost95": "Whenever a Generator is completed, when the Killer gets within 24m of you, you see their Aura for 5/7/10s."
+      "descriptionPost95": "When the trial starts, and after a Generator is completed, you earn 1 Token, up to 5. When the Killer gets within 20m of you, spend 1 Token. Then, for the next 13/14/15s: - You see the Auras of Pallets and Windows within 32m. - You see the Auras of other Survivors. - You see the Killer's Aura."
     },
     {
       "id": "c6f5369e-23a7-4e61-8bf3-b1345ed3c1b2",
@@ -1177,7 +1194,7 @@ var DATABASE = {
       "type": "Killer",
       "description": "When you hook a Survivor, Dead Man’s Switch activates. The first Survivor that stops repairing a generator causes The Entity to block it for 25/30/35 seconds.\n\nThe affected generator is highlighted by a white aura.\n\nDead Man’s Switch cannot reactivate while it is blocking a generator.",
       "image": "dbd_images/perks/IconPerks_deadMansSwitch.png",
-      "descriptionPost95": "When you hook a Survivor, the first time a Survivor stops repairing a Generator, it is blocked for 25/30/35s. Cooldown: 25/30/35s."
+      "descriptionPost95": "When you hook a Survivor, the first time a Survivor stops repairing a Generator for more than 2s, it is blocked for 30/35/40s. Cooldown: 30/35/40s."
     },
     {
       "id": "a706b265-6d9b-4501-9bcb-59a260fcbb87",
@@ -1207,7 +1224,7 @@ var DATABASE = {
       "type": "Killer",
       "description": "While a Survivor sees your aura, you see their aura.\n\nEvery 40/35/30 seconds, reveal your aura to the Survivor with the lowest chase time for 3 seconds.",
       "image": "dbd_images/perks/IconPerks_deerstalker.png",
-      "descriptionPost95": "Every 40/35/30s, the Survivor with the least time in chase sees your Aura for 3s. While a Survivor sees your Aura, you see their Aura."
+      "descriptionPost95": "Every 40/35/30s, the Survivor with the least time in chase sees your Aura for 4s. While a Survivor sees your Aura, you see their Aura."
     },
     {
       "id": "996509d8-617e-4b69-9fe0-d74e1a12c58b",
@@ -1270,7 +1287,7 @@ var DATABASE = {
       "type": "Killer",
       "description": "Your horrifying emanation strikes at a supernaturally long distance.\n\nYour Terror Radius is increased by 20/25/30%.",
       "image": "dbd_images/perks/IconPerks_distressing.png",
-      "descriptionPost95": "Your Terror Radius is 20/25/30% larger."
+      "descriptionPost95": "Survivors within your Terror Radius repair 6/7/8% slower. Your Terror Radius is 30% larger."
     },
     {
       "id": "c25de189-b41d-4ba3-ad7b-442f1576994e",
@@ -1328,7 +1345,7 @@ var DATABASE = {
       "type": "Killer",
       "description": "The increased pressure of losing your prey fills you with anger and gives you unsuspected motivation.\n\nEach time the Survivors complete repairs on a generator, Fire Up grows in power.\n\n- For each generator completed, gain a 4/5/6% stackable buff that grants a speed bonus to picking up, dropping, vaulting, damaging generators, and breaking pallets and breakable walls for the remainder of the trial.",
       "image": "dbd_images/perks/IconPerks_fireUp.png",
-      "descriptionPost95": "Whenever a Generator is completed, earn 1 Token, up to 5. For each Token: - You basic-break Pallets and Breakable Walls 4/5/6% faster. - You damage Generators 4/5/6% faster. - You pick-up and drop Survivors 4/5/6% faster. - You basic-vault Windows 4/5/6% faster."
+      "descriptionPost95": "Whenever a Generator is completed, earn 1 Token, up to 5. For each Token: - You basic-break Pallets and Breakable Walls 6/7/8% faster. - You damage Generators 6/7/8% faster. - You pick-up and drop Survivors 6/7/8% faster. - You basic-vault Windows 6/7/8% faster."
     },
     {
       "id": "3e2dd367-1d00-4a3b-857e-81ef3d03fb90",
@@ -1472,7 +1489,7 @@ var DATABASE = {
       "type": "Killer",
       "description": "A Hex rooting its power on hope. The false hope of Survivors fills you with excitement and strengthens your Totems.\n\nFor each Dull and Hex Totem remaining on the map gain a token.\n\n- Survivors' cleansing and blessing speed is reduced by 8/10/12% for each token.\n\nThe Hex effects persist as long as the related Hex Totem is standing.",
       "image": "dbd_images/perks/IconPerks_hexThrillOfTheHunt.png",
-      "descriptionPost95": "When the trial starts, a Dull Totem ignites. For each Dull and Hex Totem remaining, you have 1 Token. For each Token, Survivors bless and cleanse totems 8/9/10% slower."
+      "descriptionPost95": "The first time you hook a Survivor, a Dull Totem ignites. When you hook a Survivor, block all Hex Totems for 4/5/6s for each lit Hex Totem."
     },
     {
       "id": "f8d54b63-7495-447f-9f0b-a95f72ad174b",
@@ -1481,7 +1498,7 @@ var DATABASE = {
       "type": "Killer",
       "description": "A Hex that gains The Entity’s favor when blood is spilled.\n\nInjuring a Survivor will call upon The Entity to block pallets from being pulled down within a 24/28/32 meter radius of the Survivor location for 15 seconds.\n\nThe Hex effects persist as long as the related Hex Totem is standing.",
       "image": "dbd_images/perks/IconPerks_hexBloodFavour.png",
-      "descriptionPost95": "When the trial starts, a Dull Totem ignites. Whenever you damage a Survivor, Upright Pallets within 24/28/32m of them are blocked for 15s."
+      "descriptionPost95": "When the trial starts, a Dull Totem ignites. Whenever a healthy Survivor becomes injured by your basic-attack, Upright Pallets within 32m of them are blocked for 13/14/15s."
     },
     {
       "id": "10f3eee2-e1d7-4e3b-9973-ac8d24c07005",
@@ -1544,7 +1561,7 @@ var DATABASE = {
       "type": "Killer",
       "description": "Unlocks the stealth ability.\n\nStanding still for 3/2/1 seconds grants you the Undetectable status effect until you move or act again.\n\nUndetectable hides the Killer's aura, Terror Radius, and Red Stain.",
       "image": "dbd_images/perks/IconPerks_insidious.png",
-      "descriptionPost95": "After being idle for 3/2/1s, you gain Undetectable until you act."
+      "descriptionPost95": "After being idle for 2s, you gain Undetectable. Whenever you act, this ends after 6/7/8s."
     },
     {
       "id": "592d38d7-2e45-4128-80b8-c596d60b7099",
@@ -1553,7 +1570,7 @@ var DATABASE = {
       "type": "Killer",
       "description": "The trauma caused by your brutal attacks makes crying for help painfully difficult.\n\n- When a Survivor drops a pallet, if they move 6 meters away from it within 6 seconds, they gain 5% Hindered for 3/4/5 seconds.\n\nHindered reduces Survivor movement speed.",
       "image": "dbd_images/perks/IconPerks_knockOut.png",
-      "descriptionPost95": "Whenever a Survivor drops a Pallet, for the next 6s, if they move 6m away from it, they gain 5% Hindered for 3/4/5s."
+      "descriptionPost95": "Whenever a Survivor drops a Pallet, for the next 6s, if they move 10m away from it, they gain 20% Hindered for 2/3/4s. This ends early if the Pallet is broken."
     },
     {
       "id": "3d0dea2c-ec15-41e2-a118-3a70b0cd3d82",
@@ -1562,7 +1579,7 @@ var DATABASE = {
       "type": "Killer",
       "description": "Your powerful hold on the Survivors causes escapes to be nearly impossible.\n\nEffects of Survivor struggling are reduced by 75%. Time to struggle out of your grasp is increased by 4/8/12%.",
       "image": "dbd_images/perks/IconPerks_ironGrasp.png",
-      "descriptionPost95": "While carrying a Survivor: - They wiggle 4/8/12% slower. - Their wiggle is 75% weaker."
+      "descriptionPost95": "While carrying a Survivor: - They wiggle 10/11/12% slower. - Their wiggle is 75% weaker."
     },
     {
       "id": "939a90d0-0096-479b-ab9a-fbabc42470ab",
@@ -1754,7 +1771,7 @@ var DATABASE = {
       "type": "Killer",
       "description": "Everything turns to dust. It is as inescapable as the coming of the night.\n\n3 seconds after injuring a Survivor by any means, Dissolution activates for 12/16/20 seconds. While Dissolution is active, if a Survivor fast vaults over a pallet inside of your Terror Radius, The Entity will break the pallet at the end of the vault, and Dissolution deactivates.",
       "image": "dbd_images/perks/IconPerks_dissolution.png",
-      "descriptionPost95": "3s after a Survivor takes damage, for 12/16/20s, the next time a Survivor fast-vaults a Pallet while within your Terror Radius, it is destroyed."
+      "descriptionPost95": "3s after a Survivor takes damage from a basic-attack, for 13/14/15s, the next time a Survivor fast-vaults a Pallet while within your Terror Radius, it is destroyed."
     },
     {
       "id": "1638c14c-e018-4825-9ed1-21d1d0615ad1",
@@ -1781,7 +1798,7 @@ var DATABASE = {
       "type": "Killer",
       "description": "Decades of research have culminated in you: something faster, stronger, and more dangerous than any human.\n\nWhen a Survivor performs a fast vault within 12 meters of you, this perk activates. The next time you vault a window, your vaulting speed is increased by 30/35/40%.\n\nThis perk deactivates after vaulting a window.\n\nThis perk has a 25 second cooldown.",
       "image": "dbd_images/perks/IconPerks_superiorAnatomy.png",
-      "descriptionPost95": "Whenever a Survivor fast-vaults within 12m of you, the next time you basic-vault a window, it is 30/35/40% faster. Cooldown: 25s."
+      "descriptionPost95": "Whenever a Survivor medium or fast-vaults within 12m of you, the next time you basic-vault a Window, you basic-vault Windows 30/35/40% faster for 10s. Cooldown: 20s."
     },
     {
       "id": "2e5382d0-70a2-4143-b270-4743bfa0d516",
@@ -1808,7 +1825,7 @@ var DATABASE = {
       "type": "Killer",
       "description": "The machinations of the weak and craven draw your ire. Your anger forces Survivors to reveal themselves.\n\nWhenever you damage a generator, reveal the aura of all Survivors standing within 24 meters of your position for 3/4/5 seconds.",
       "image": "dbd_images/perks/IconPerks_nowhereToHide.png",
-      "descriptionPost95": "Whenever you damage a Generator, for 3/4/5s, you see the Auras of Survivors within 18m of it."
+      "descriptionPost95": "Whenever you damage a Generator, for 3/4/5s, you see the Auras of Survivors within 24m of it."
     },
     {
       "id": "3b04e69f-2975-481b-9cc0-5eb5eafd81e1",
@@ -1835,7 +1852,7 @@ var DATABASE = {
       "type": "Killer",
       "description": "First you pick your prey. Then you pick it apart.\n\nWhile you are chasing the Obsession, this perk activates.\n\nDamaging generators and breaking walls or pallets gives you a 7% Haste Status for 8/9/10 seconds.\n\nWhenever you hit the Survivor with the total most time in chase with a basic attack, they become the obsession.\n\nThe Killer can only be obsessed with one Survivor at a time.\n\nHaste increases Killer movement speed.",
       "image": "dbd_images/perks/IconPerks_gameAfoot.png",
-      "descriptionPost95": "While chasing the Obsession, whenever you basic-break Pallets or Breakable Walls, or damage Generators, you gain 7% Haste for 8/9/10s. Whenever you damage the Survivor with the most chase time with a basic-attack, they become the Obsession."
+      "descriptionPost95": "While chasing the Obsession, whenever you basic-break a Pallet or Breakable Wall, or damage a Generator, you gain 10% Haste for 8/9/10s. Whenever you damage the Survivor with the most chase time with a basic-attack, they become the Obsession."
     },
     {
       "id": "9c388a3b-74ce-4b9b-90be-d71b6c459ac7",
@@ -1880,7 +1897,7 @@ var DATABASE = {
       "type": "Killer",
       "description": "Free from your shackles, you are born anew and prepared to eliminate your creators.\n\nWhen you damage a generator, it becomes Compromised. Only one generator can be Compromised at a time.\n\nWhen the Compromised generator is completed, you gain Undetectable and 8% Haste for 40/50/60 seconds.\n\nUndetectable hides the Killer's aura, Terror Radius, and Red Stain.\n\nHaste increases Killer movement speed.",
       "image": "dbd_images/perks/IconPerks_machineLearning.png",
-      "descriptionPost95": "Whenever you damage a Generator, it becomes compromised. When that Generator is completed by Survivors: - You gain 8% Haste for 40/50/60s. - You gain Undetectable for 40/50/60s. Only one Generator can be compromised at a time."
+      "descriptionPost95": "Whenever you damage a Generator, it becomes compromised. When any compromised Generator is completed by Survivors: - You gain 8% Haste for 40/50/60s. - You gain Undetectable for 40/50/60s. Other Generators lose compromised. Up to 3 Generators can be compromised at a time."
     },
     {
       "id": "a723238b-4fcb-4720-98dc-9361b4f7b7d4",
@@ -1943,7 +1960,7 @@ var DATABASE = {
       "type": "Killer",
       "description": "Pain lingers in the air, an alluring aroma that excites the impulses.\n\nThis perk activates for 24/27/30 seconds after a Survivor becomes injured by any means.\n\nAfter vaulting a window, you gain 7% Haste for 10 seconds.\n\nHaste increases Killer movement speed.\n\n\"I heard it. Running. It was getting closer!” - Anonymous Testimony, 09/09/1979",
       "image": "dbd_images/perks/IconPerks_unbound.png",
-      "descriptionPost95": "Whenever a healthy Survivor becomes injured, for the next 24/27/30s, whenever you basic-vault a window, gain 7% Haste for 10s."
+      "descriptionPost95": "Whenever a Survivor takes damage, for the next 26/28/30s, whenever you basic-vault a Window, you gain 5% Haste for 25s."
     },
     {
       "id": "f5d6a865-79b9-451f-b15b-82bfce4bcff8",
@@ -1961,7 +1978,7 @@ var DATABASE = {
       "type": "Killer",
       "description": "Hope is the delusion that keeps its victims alive.\n\nWhen a Survivor misses a healing or repair Skill Check, gain 3 tokens, up to 18/24/30.\n\nWhen you perform the damage action on a generator, if you have any tokens, consume all of them. For each token consumed, the generator loses 1% total progress and then becomes blocked for 1 second. Then, once the generator is unblocked, it starts regressing.\n\nThis perk goes on cooldown for 60 seconds.\n\n\"Erratic behavior in machinery could be related to [REDACTED], further testing required.” - OSS Report, 12/02/1943",
       "image": "dbd_images/perks/IconPerks_undone.png",
-      "descriptionPost95": "Whenever a Survivor misses a basic Skill Check, earn 3 Tokens, up to 18/24/30. Whenever you damage a Generator, spend all Tokens. For each Token spent: - The Generator loses 1% progress. - The Generator is blocked for 1s. When that Generator is unblocked, it begins regressing. Cooldown: 60s."
+      "descriptionPost95": "Whenever you hook a Survivor, you earn 1 Token, up to 3. Whenever you damage a Generator, spend all Tokens. For each Token spent: - The Generator loses 8/9/10% progress. - The Generator is blocked for 8/9/10s."
     },
     {
       "id": "ea191a8e-1892-4bf8-8482-c383ed038e6e",
@@ -1988,7 +2005,7 @@ var DATABASE = {
       "type": "Killer",
       "description": "When everything is going right, you are an inescapable inevitability.\n\nIncreases the duration you are blinded by any means and the duration of pallet stuns by 15%.\n\nIncreases regular vault speed by 15/20/25%.\n\n“Run all you want. I will not be denied.” - Vecna",
       "image": "dbd_images/perks/IconPerks_darkArrogance.png",
-      "descriptionPost95": "You basic-vault Windows 15/20/25% faster. Whenever you are blinded or Pallet-stunned, the duration is 15% longer."
+      "descriptionPost95": "You basic-vault Windows 15% faster. Your successful basic-attack cooldown is 13/14/15% shorter. Whenever you are blinded or Pallet-stunned the duration is 15% longer."
     },
     {
       "id": "ce81c2eb-6f00-4be9-aae0-61616aa1c06a",
@@ -2015,7 +2032,7 @@ var DATABASE = {
       "type": "Killer",
       "description": "The power you wield over the land strikes terror in the hearts of all who cross your path.\n\nThe first time each totem and each chest is interacted with by a Survivor, that totem or chest is blocked by the Entity for 8/12/16 seconds.\n\nThe auras of blocked totems and chests are revealed to you in white.\n\n\"Tragic, is it not? How powerless you must feel.\" - Dracula",
       "image": "dbd_images/perks/IconPerks_Dominance.png",
-      "descriptionPost95": "The first time each Chest is being unlocked and each Totem is being blessed or cleansed by a Survivor, it is blocked for 8/12/16s."
+      "descriptionPost95": "The first time each Totem is being blessed or cleansed by a Survivor: - It is blocked for 25s. - That Survivor screams. - You see their Aura for 3/4/5s."
     },
     {
       "id": "178688f3-64ba-4e06-85a4-2ec75c3fb211",
@@ -2051,7 +2068,7 @@ var DATABASE = {
       "type": "Killer",
       "description": "You've been driven to the absolute depths of pain, and now you're ready to inflict that pain on others.\n\nAfter you damage Survivors 8 times with basic attacks, a Dull Totem becomes a Hex Totem, cursing all Survivors.\n\nWhen you damage a Survivor with a basic attack, they gain 5% Hindered for 10/12.5/15 seconds.\n\nThe effects last until the Hex Totem is cleansed.\n\nHindered reduces Survivor movement speed.\n\n\"All of the liabilities of this world are due to the inadequacies of the person involved.\" - Ken Kaneki",
       "image": "dbd_images/perks/T_UI_iconPerks_NothingButMisery.png",
-      "descriptionPost95": "After you damage Survivors with a basic-attack 8 times, a Dull Totem ignites. Whenever you damage a Survivor with a basic-attack, they gain 5% Hindered for 10/12.5/15s."
+      "descriptionPost95": "After you damage Survivors with a basic-attack 4 times, a Dull Totem ignites. Whenever you damage a Survivor with a basic-attack: - They gain 5% Hindered for 10/12.5/15s. - They vault 10% slower for 10/12.5/15s."
     },
     {
       "id": "84437572-9948-4a9f-a580-907e74b4d9de",
@@ -2078,7 +2095,7 @@ var DATABASE = {
       "type": "Killer",
       "description": "Try as they might, you know how to stay one step ahead of your guests.\n\nWhen you damage a generator, it becomes Compromised. Only one generator can be Compromised at a time.\n\nWhen the Compromised generator is completed, your successful basic attack cooldowns are 25% faster for 40/50/60 seconds.\n\n\"You only think you are in control...\" - Springtrap",
       "image": "dbd_images/perks/IconPerks_HelpWanted.png",
-      "descriptionPost95": "Whenever you damage a Generator, it is compromised. When that Generator is completed by Survivors, your basic-attack cooldowns are 25% shorter for 40/50/60s. Only 1 Generator can be compromised at a time."
+      "descriptionPost95": "Whenever you damage a Generator, it is compromised. When that Generator is completed by Survivors: - Your successful basic-attack cooldowns are 25% shorter for 70/80/90s. - Generators not being repaired regress at 150% speed for 70/80/90s. - Other Generators lose compromised. Up to 3 Generators can be compromised at a time."
     },
     {
       "id": "1ab5bdd8-1ddf-4c96-a6cb-e2594762ed28",
@@ -2105,7 +2122,7 @@ var DATABASE = {
       "type": "Killer",
       "description": "The scent of blood is in the air. Time to feast.\n\nWhenever you hook a Survivor for the first time, gain 1 token, up to a maximum of 4.\n\nWhen you have 4 tokens, all Survivors scream and are inflicted with Exposed for 40/50/60 seconds.\n\nExposed Survivors are downed by basic attacks, even if uninjured.\n\n“Weeping Ginevra’s blood streams/The devil smells the weak.” —Fabbro Barone’s “Ginevra”",
       "image": "dbd_images/perks/IconPerks_Ravenous.png",
-      "descriptionPost95": "The first time you hook each Survivor, you earn 1 Token. When you have 4 Tokens, all Survivors: - Scream. - Gain Exposed for 40/50/60s."
+      "descriptionPost95": "The first time you hook each Survivor, you earn 1 Token. For each Token: - Gain 4% Haste while carrying a Survivor. - Hook Survivors 4% faster. When you have 4 Tokens, all Survivors: - Scream. - Gain Exposed for 60/65/70s."
     },
     {
       "id": "db9dc9dd-87a4-4d5f-8752-23dcdde0ae00",
@@ -2132,7 +2149,7 @@ var DATABASE = {
       "type": "Survivor",
       "description": "Unlocks potential in one's aura reading ability. While you are on the hook, all Survivor's auras are revealed to all other Survivors. If The Killer is within a 8/12/16 meter range, The Killer's aura is revealed to you and all other Survivors.\n\nWhile a Survivor other than you is on the hook, all other Survivors’ auras are revealed to you. If The Killer is within a 8/12/16 meter range of the hooked Survivor, The Killer's aura is revealed to you.",
       "image": "dbd_images/perks/IconPerks_kindred.png",
-      "descriptionPost95": "While you are hooked, all Survivors see each others' Auras. While the Killer is within 8/12/16m, all Survivors sees the Killer's Aura. While another Survivor is hooked, you see the Auras of other Survivors. While the Killer is within 8/12/16m of the hooked Survivor, you see the Killer's Aura."
+      "descriptionPost95": "While you are hooked, all Survivors see each others' Auras. While the Killer is within 14/15/16m, all Survivors sees the Killer's Aura. While another Survivor is hooked, you see the Auras of other Survivors. While the Killer is within 14/15/16m of the hooked Survivor, you see the Killer's Aura."
     },
     {
       "id": "856e54dd-d045-4ca3-980b-b774404c4a67",
@@ -2231,7 +2248,7 @@ var DATABASE = {
       "type": "Killer",
       "description": "Your fervent care of the hooks found in the basement have aroused The Entity's interest.\n\nAt the start of the trial, 4 random hooks are changed into scourge hooks. You see their auras in white.\n\n- Scourge Hooks grant 10/15/20% faster Entity progression if the Killer is not within 24 meters.\n\nBasement hooks count as Scourge Hooks.",
       "image": "dbd_images/perks/IconPerks_scourgeHookMonstrousShrine.png",
-      "descriptionPost95": "When the trial starts: - 4 random Hooks become Scourge Hooks. - The Basement Hooks become Scourge Hooks. While you are at least 24m away from a Survivor on a Scourge Hook, they are sacrificed 10/15/20% faster."
+      "descriptionPost95": "When the Trial starts: - 4 random Hooks become Scourge Hooks. - The Basement Hooks become Scourge Hooks. While you are at least 24m away from a Survivor on a Scourge Hook, any Generator that isn't being repaired regresses at 200% speed. When the Survivor is no longer hooked this effect ends in 20/25/30s."
     },
     {
       "id": "8c9bf71f-68ba-456e-bacb-6b5219a761b1",
@@ -2258,7 +2275,7 @@ var DATABASE = {
       "type": "Survivor",
       "description": "It is inconceivable to leave someone behind. Once the exit gates are powered, you gain the following effects:\n\n- 50/75/100% bonus action speed when healing and unhooking other Survivors.\n- When unhooking a Survivor, increase the Haste they gain by 10%.\n- The auras of all other Survivors are revealed to you.\n\nHaste increases Survivor movement speed.",
       "image": "dbd_images/perks/IconPerks_noOneLeftBehind.png",
-      "descriptionPost95": "When all Generators are completed: - You heal other Survivors 50/75/100% faster. - You unhook other Survivors 50/75/100% faster. - Whenever you unhook a Survivor, they gain 10% more Haste. - You see the Auras of other Survivors."
+      "descriptionPost95": "When all Generators are completed: - You heal other Survivors 80/90/100% faster. - You unhook other Survivors 80/90/100% faster. - Whenever you unhook a Survivor, they gain 10% more Haste. - You see the Auras of other Survivors."
     },
     {
       "id": "8adf88bc-7a4d-400d-9bdb-917d37d01ed2",
@@ -2280,7 +2297,7 @@ var DATABASE = {
     },
     {
       "id": "42701511-01fb-4eac-b660-5268afd34953",
-      "name": "Bound by Obsession",
+      "name": "Object of Obsession",
       "aliases": [
         "Object of Obsession"
       ],
@@ -2288,7 +2305,7 @@ var DATABASE = {
       "type": "Survivor",
       "description": "A supernatural bond links you to the Killer.\n\nWhile your aura is revealed to the Killer, the Killer's aura becomes visible to you and you gain a 2/4/6% bonus to healing, repairing and cleansing speed.\n\nIf you are the Obsession, your aura is revealed to the Killer for 3 seconds once every 30 seconds.\n\nIncreases your chances of being the Obsession.\n\nThe Killer can only be obsessed with one Survivor at a time.",
       "image": "dbd_images/perks/IconPerks_objectOfObsession.png",
-      "descriptionPost95": "While you are the Obsession, every 30s, the Killer sees your Aura for 3s. While the Killer sees your Aura: - You see their Aura. - You cleanse totems 2/4/6% faster. - You heal 2/4/6% faster. - You repair 2/4/6% faster. When the trial starts, you are more likely to be the Obsession."
+      "descriptionPost95": "While you are the Obsession, every 30s, the Killer sees your Aura for 4s. While the Killer sees your Aura: - You see their Aura. - You bless and cleanse Totems 8/9/10% faster. - You heal 8/9/10% faster. - You repair 8/9/10% faster. When the trial starts, you are more likely to be the Obsession."
     },
     {
       "id": "e62ef844-923b-46c0-bc8c-932bf316e667",
@@ -2324,7 +2341,7 @@ var DATABASE = {
       "type": "Survivor",
       "description": "You have a knack for finding medicine.\n\n- Unlocking chests is 75/100/125% faster.\n- The hearing distance for noises from unlocking chests is reduced by 12 meters.\n- Pharmacy guarantees an Emergency Med-kit upon completing the interaction.",
       "image": "dbd_images/perks/IconPerks_pharmacy.png",
-      "descriptionPost95": "Whenever you unlock a Chest, it will contain a rare Med-Kit. You unlock Chests 75/100/125% faster. The range at which the Killer hears you unlocking Chests is 12m shorter."
+      "descriptionPost95": "Whenever you unlock a Chest, it will contain a rare Med-Kit. You unlock and rummage Chests 75/100/125% faster. You can rummage each Chest 1 time. The range at which the Killer hears you unlocking Chests is 12m shorter."
     },
     {
       "id": "223a4acf-7db9-4c9b-9b3c-c185af95faf3",
@@ -2346,7 +2363,7 @@ var DATABASE = {
       "type": "Survivor",
       "description": "Unlocks potential in one's aura reading ability. Reveal unopened chests and items when within a 32/48/64 meter range. Increases the odds of finding an item of higher rarity from chests by 50%.",
       "image": "dbd_images/perks/IconPerks_plunderersInstinct.png",
-      "descriptionPost95": "Within 32/48/64m of locked Chests and dropped items, you see their Auras. Whenever you unlock a Chest, you are 50% more likely to find an item of higher rarity."
+      "descriptionPost95": "You see the Auras of Chests and Items. You unlock Chests 150/175/200% faster. Whenever you unlock a Chest, you are 50% more likely to find an item of higher rarity."
     },
     {
       "id": "4154f760-078c-4df9-92a5-abf8fbd74508",
@@ -2382,7 +2399,7 @@ var DATABASE = {
       "type": "Survivor",
       "description": "You have the undeniable capability to sense danger. Get an auditory warning when looking in the direction of the Killer in a 45 degree cone within a range of 36 meters. Premonition has a cooldown of 60/45/30 seconds each time it activates.",
       "image": "dbd_images/perks/IconPerks_premonition.png",
-      "descriptionPost95": "While the Killer is within 36m of you and inside a 45 degree cone, whenever you look at them, you hear a sound cue. Cooldown: 60/45/30s."
+      "descriptionPost95": "While not chased by the Killer, whenever you look in the Killer's direction within 32m: - You are notified. - You see the Killer's Aura for 3s. Cooldown: 55/50/45s."
     },
     {
       "id": "15f879c3-7043-4a13-8239-ab465e0d361f",
@@ -2436,7 +2453,7 @@ var DATABASE = {
       "type": "Survivor",
       "description": "You’re accustomed to being hunted by malicious forces, and you’ve begun using it to your advantage.\n\nRepressed Alliance activates after repairing generators for a total of 55/50/45 seconds.\n\nWhen repairing a generator while the perk is active, press the Active Ability Button 1 to call upon The Entity to block the generator for 30 seconds. The perk deactivates.\n\nThis interaction is not available if other Survivors are repairing the generator.\n\nAffected generators will be revealed by a white aura to all Survivors.",
       "image": "dbd_images/perks/IconPerks_repressedAlliance.png",
-      "descriptionPost95": "After repairing Generators for 55/50/45s, while repairing a Generator alone, use Active Ability Button 1 to block that generator for 15s."
+      "descriptionPost95": "After repairing Generators for 40/35/30s, while repairing a Generator alone, use Active Ability Button 1 to block that generator for 15s."
     },
     {
       "id": "8e3bbf89-2207-4bdd-8878-9a14409adf97",
@@ -2445,7 +2462,7 @@ var DATABASE = {
       "type": "Survivor",
       "description": "You are motivated in dire situations. Grants 3/6/9% additional speed when repairing, sabotaging, healing, unhooking, vaulting, cleansing or blessing a Totem, opening exit gates, and unlocking while injured.",
       "image": "dbd_images/perks/IconPerks_resilience.png",
-      "descriptionPost95": "While injured: - You bless and cleanse Totems 3/6/9% faster. - You heal 3/6/9% faster. - You open Exit Gates 3/6/9% faster. - You repair 3/6/9% faster. - You sabotage Hooks 3/6/9% faster. - You unhook Survivors 3/6/9% faster. - You unlock chests 3/6/9% faster. - You vault 3/6/9% faster."
+      "descriptionPost95": "While injured: - You bless and cleanse Totems 7/8/9% faster. - You heal 7/8/9% faster. - You open Exit Gates 7/8/9% faster. - You repair 7/8/9% faster. - You sabotage Hooks 7/8/9% faster. - You unhook Survivors 7/8/9% faster. - You unlock chests 7/8/9% faster. - You vault 7/8/9% faster."
     },
     {
       "id": "0c30ec56-706d-4479-a682-d53690316656",
@@ -2499,7 +2516,7 @@ var DATABASE = {
       "type": "Survivor",
       "description": "Life's unforgiving. Sometimes it's best to look out for yourself.\n\nWhen another Survivor is hooked, you gain Elusive for 20/25/30 seconds.",
       "image": "dbd_images/perks/IconPerks_self-Preservation.png",
-      "descriptionPost95": "Whenever another Survivor is hooked, you gain Elusive for 20/25/30s."
+      "descriptionPost95": "Whenever another Survivor is hooked, you gain Elusive for 13/14/15s."
     },
     {
       "id": "0263eccc-a7a1-4a3b-bd37-240444e29d90",
@@ -2625,7 +2642,7 @@ var DATABASE = {
       "type": "Survivor",
       "description": "Your presence psychically projects itself to those in danger.\n\nWhenever another Survivor is injured, they can see your aura.\n\nYou heal other Survivors 25/30/35% fast",
       "image": "dbd_images/perks/IconPerks_empathicConnection.png",
-      "descriptionPost95": "You heal other Survivors 25/30/35% faster.\n\nInjured Survivors see your Aura."
+      "descriptionPost95": "You heal other Survivors 30/35/40% faster.\n\nInjured Survivors see your Aura."
     },
     {
       "id": "37b07615-cebd-4af1-99d9-624ab6e88316",
@@ -2697,7 +2714,7 @@ var DATABASE = {
       "type": "Survivor",
       "description": "You are an expert in combat medicine. Patients leave your care reinvigorated.\n\nUpon completing a healing action on another Survivor, the targeted Survivor gets a 12/14/16% speed boost to healing, opening chests, cleansing and blessing Totems.\n\nSurvivors keep the bonus until they lose a health state.",
       "image": "dbd_images/perks/IconPerks_betterThanNew.png",
-      "descriptionPost95": "Whenever you finish healing another Survivor, until they take damage: - They bless and cleanse Totems 12/14/16% faster. - They heal 12/14/16% faster. - They unlock Chests 12/14/16% faster."
+      "descriptionPost95": "Whenever you finish healing another Survivor, until they take damage: - They bless and cleanse Totems 40/45/50% faster. - They heal 40/45/50% faster. - They unlock Chests 40/45/50% faster."
     },
     {
       "id": "53ad7029-6338-4658-aff4-bdfc74e705a3",
@@ -2760,7 +2777,7 @@ var DATABASE = {
       "type": "Survivor",
       "description": "You revel in the community spirit of a competition, and inspire others to follow suit.\n\nWhenever you finish repairing a generator with at least one other Survivor, this perk activates.\n\nYou and other survivors who finished repairing the generator with you get 5% increased repair progress speed for 100/110/120 seconds.\n\nSurvivors can only have one instance of this perk's ability active at once.",
       "image": "dbd_images/perks/IconPerks_friendlyCompetition.png",
-      "descriptionPost95": "Whenever you finish repairing a Generator with at least 1 other Survivor, Survivors who finished repairing it repair 5% faster for 100/110/120s."
+      "descriptionPost95": "Whenever you finish repairing a Generator with at least 1 other Survivor, Survivors who finished repairing it repair 10% faster for 80/85/90s."
     },
     {
       "id": "dfcae0d8-6b49-45d7-a514-f936fd98252a",
@@ -2895,7 +2912,7 @@ var DATABASE = {
       "type": "Survivor",
       "description": "Your keen insight is something best shared with others.\n\nPress and hold the Ability Button 1 near a Dull or Hex Totem to bless it and create a Boon Totem. Soft chimes ring out in a 24 meter range.\n\nSurvivors inside your Boon Totem’s range see the aura of all chests and all generators in blue.\n\nIf you have a lit Boon Totem, you cleanse or bless Totems 6/8/10% faster.\n\nYou can only bless one Totem at a time. All equipped Boon perks are active on your Boon Totem.\n\n\"A shift in reality. Heavy with hidden meanings\" – Return",
       "image": "dbd_images/perks/IconPerks_boonIllumination.png",
-      "descriptionPost95": "While next to a totem, use Active Ability Button 1 to bless it, creating a unique Boon totem that combines all your Boons. Survivors within the Boon's range: - See the Auras of Chests. - See the Auras of Generators. While you have a Boon Totem, you bless and cleanse 6/8/10% faster."
+      "descriptionPost95": "While next to a Totem, use Active Ability Button 1 to bless it, creating a unique Boon Totem that combines all your Boons. Survivors within the Boon's range: - See the Auras of Chests. - See the Auras of Generators. While you have a Boon Totem, you bless 150/175/200% faster."
     },
     {
       "id": "aacfa2e9-4883-4fe5-aa6f-6d57708f8a17",
@@ -3039,7 +3056,7 @@ var DATABASE = {
       "type": "Survivor",
       "description": "Once per Trial, if you are not on Death Hook, you can activate Shoulder The Burden before unhooking a Survivor.\n\nWhen they are unhooked, they lose 1 Hook State and you gain 1 Hook State, scream, and become Exposed for a brief duration.",
       "image": "assets/perks/shouldertheburden.png",
-      "descriptionPost95": "Once per trial, while you do not have 2 Hook States and are next to a hooked Survivor, use Active Ability Button 2 to unhook them: - They lose 1 Hook State. - You gain 1 Hook State. - You scream. - You gain Exposed for 60/50/40s."
+      "descriptionPost95": "Once per trial, while you do not have 2 Hook States and are next to a hooked Survivor, use Active Ability Button 2 to unhook them: - They lose 1 Hook State. - You gain 1 Hook State. - You scream. - You become Injured. - You become Broken for 160/140/120s."
     },
     {
       "id": "ed3358b4-6226-4e58-84d7-a08b3d019375",
@@ -3048,7 +3065,7 @@ var DATABASE = {
       "type": "Survivor",
       "description": "Helping those in need comes easily, no matter how dire things get.\n\nWhen you heal another Survivor, for each Hook State they have, heal 30/40/50% faster and gain 3% progress for succeeding great Skill Checks.\n\n\"Look at me. My name's Orela, and I'm gonna make sure you're all right.\" - Orela Rose",
       "image": "dbd_images/perks/T_UI_iconsPerks_DoNoHarm.png",
-      "descriptionPost95": "While healing another Survivor: - For each Hook State they have, you heal 30/40/50% faster. - Whenever you hit a great basic Skill Check, you gain 3% more progress."
+      "descriptionPost95": "While healing another Survivor: - For each Hook State they have, you heal 30/35/40% faster. - Whenever you hit a great basic Skill Check, you gain 3% more progress. - Increase the odds of triggering a Skill Check by 5%."
     },
     {
       "id": "c1e6614f-811c-444a-b118-74635c34a5f0",
@@ -3129,7 +3146,7 @@ var DATABASE = {
       "type": "Survivor",
       "description": "Faulty amps, sweaty dives, broken-down vans… nothing makes you feel more alive.\n\nWhile injured, not Broken and repairing a generator, gain 1 token for each regular great Skill Check success.\n\nWhen you have 6/5/4 tokens, spend all tokens and gain 100% healing speed until you stop healing.\n\nLose 1 token when you fail a regular Skill Check.\n\nBroken prevents Survivors from being healed.\n\n“Remind me to teach you how to patch your own pedals, Krit.” — Vee Boonyasak",
       "image": "dbd_images/perks/IconPerks_RoadLife.png",
-      "descriptionPost95": "While injured, not Broken and repairing a Generator: - Whenever you hit a basic great Skill Check, you earn 1 Token. - Whenever you miss a basic Skill Check, you lose 1 token. When you have 6/5/4 Tokens, spend all Tokens to heal 100% faster until you stop healing."
+      "descriptionPost95": "While injured and repairing a Generator: - Whenever you hit a basic great Skill Check, you earn 1 Token. - Whenever you miss a basic Skill Check, you lose 1 Token. - When you have 6/5/4 Tokens, you can heal yourself. Spend all Tokens to heal yourself 10% faster. - When you stop healing, this ends after 4s."
     },
     {
       "id": "fb8b1e06-d1ed-4300-b44e-aeb7448770b2",
@@ -3215,7 +3232,7 @@ var DATABASE = {
       "type": "Survivor",
       "description": "You have developed an efficient way to get off hooks.\n\n- Unlocks the ability to attempt to unhook yourself.\n- Grants up to 3 extra escape attempts on the hook.\n- Hook escape attempts have a 2/3/4% increased chance to succeed.",
       "image": "dbd_images/perks/IconPerks_slipperyMeat.png",
-      "descriptionPost95": "You can attempt to unhook yourself up to 6 times and have 2/3/4% more chance to succeed."
+      "descriptionPost95": "Other Survivors unhook you 65/70/75% faster. Whenever you are unhooked, you gain 7% more Haste."
     },
     {
       "id": "b1658b77-2755-4191-a180-5a56f80a863c",
@@ -3233,11 +3250,11 @@ var DATABASE = {
       "type": "Survivor",
       "description": "You have the undeniable capability to sense danger. Get an auditory warning when looking in the direction of Totems in a 45-degree cone within a range of 8/10/12 meters. Small Game has a cooldown of 14/12/10 seconds each time it activates. For each Dull Totem and Hex Totem cleansed by any player, gain a Token. Small Game's detection cone is reduced by 5 degrees per token.",
       "image": "dbd_images/perks/IconPerks_smallGame.png",
-      "descriptionPost95": "Within 8/10/12m of you, whenever you look at a Totem in a 45 degree cone, you hear a sound cue. Cooldown: 14/12/10s. Whenever a Survivor cleanses a Totem, you earn 1 Token, up to 5. For each Token, the cone is 5 degrees smaller."
+      "descriptionPost95": "Within 10/11/12m of a Totem, you see its Aura."
     },
     {
       "id": "b761a0e2-a9a3-476f-9c81-ca0f0b6e8dc4",
-      "name": "Down To The Last",
+      "name": "Sole Survivor",
       "aliases": [
         "Sole Survivor"
       ],
@@ -3245,7 +3262,7 @@ var DATABASE = {
       "type": "Survivor",
       "description": "As more of your friends fall to the Killer, you become shrouded in isolation and the Killer's aura-reading abilities towards you are disrupted.\n\nEvery time a fellow Survivor is killed or sacrificed, gain a token. For each token, your aura cannot be read by The Killer within a max range of 20/22/24 meters.\n\nWhen you're the last Survivor alive:\n- Gain 75% action speed when repairing generators.\n- Gain 50% action speed while opening an exit gate or the Hatch.\n\nIncreases your chances of being The Killer's Obsession.\n\nThe Killer can only be obsessed with one Survivor at a time.",
       "image": "dbd_images/perks/IconPerks_soleSurvivor.png",
-      "descriptionPost95": "Whenever a Survivor dies, you earn 1 Token. For each Token, within 20/22/24m, the Killer cannot see your Aura. When all other Survivors are dead: - You repair 75% faster. - You open Exit Gates and the Hatch 50% faster. When the trial starts, you are more likely to be the Obsession."
+      "descriptionPost95": "Whenever you are hooked or complete a Generator, you earn 1 Token, up to 6. For each Token, other Survivors open Exit Gates 10% faster. When you are the last Survivor, if you have at least 3 Tokens: - You can unlock the Hatch. - For each Token, the Killer cannot see your Aura for 6/8/10s."
     },
     {
       "id": "bb05b400-dd71-4fbf-bce8-ae9fc9b812ca",
@@ -3254,7 +3271,7 @@ var DATABASE = {
       "type": "Survivor",
       "description": "Sharing painful experiences has the power to heal.\n\nWhile injured, healing a Survivor without using a Med-kit also heals you at a 50/60/70% conversion rate.",
       "image": "dbd_images/perks/IconPerks_solidarity.png",
-      "descriptionPost95": "While injured and healing another Survivor without a Med-Kit, you also gain healing progress at 50/60/70% speed."
+      "descriptionPost95": "While injured and healing another Survivor , you also gain healing progress at 65/70/75% speed."
     },
     {
       "id": "04c95215-eb62-4457-bb56-078c7897c043",
@@ -3272,7 +3289,7 @@ var DATABASE = {
       "type": "Killer",
       "description": "The crows found in the world can communicate with you directly.\n\n100% of the time, cawing crows give you a visual cue when you are within a 20/28/36 meter range.\n\nSpies From The Shadows has a cooldown of 5 seconds.",
       "image": "dbd_images/perks/IconPerks_spiesFromTheShadows.png",
-      "descriptionPost95": "Whenever a Survivor scares a Crow within 20/28/36m of you, you are alerted. Cooldown: 5s."
+      "descriptionPost95": "Whenever a Survivor scares a Crow within 36/38/40m of you, you are alerted. Cooldown: 3s."
     },
     {
       "id": "bb7692fd-9dae-4fbd-9442-ec18c742f5ba",
@@ -3281,7 +3298,7 @@ var DATABASE = {
       "type": "Survivor",
       "description": "An unnatural tingle warns you of impending doom.\n\nGet notified when the Killer is looking at you with a clear line of sight within a 36-meter range. Your speed while repairing, sabotaging, healing, unhooking, cleansing, blessing, opening exit gates and unlocking is increased by 2/4/6%.\n- The effects of Spine Chill linger for 0.5 seconds after the Killer looks away or is out of range.",
       "image": "dbd_images/perks/IconPerks_spineChill.png",
-      "descriptionPost95": "Within 36m, whenever the Killer looks at you, you hear a sound cue. Within 36m, while the Killer is looking at you: - You bless and cleanse Totems 2/4/6% faster. - You heal 2/4/6% faster. - You open Exit Gates 2/4/6% faster. - You repair Generators 2/4/6% faster. - You sabotage Hooks 2/4/6% faster. - You unhook Survivors 2/4/6% faster. - You unlock Chests 2/4/6% faster."
+      "descriptionPost95": "Whenever the Killer looks at you within 40m: - You are notified. - You cannot scream for 12s. - You vault 10% faster for 12s. Cooldown: 40/35/30s."
     },
     {
       "id": "434be009-2075-4c07-89cc-2a5f757e2361",
@@ -3308,7 +3325,7 @@ var DATABASE = {
       "type": "Survivor",
       "description": "Getting close to the Killer fills you with determination. For each 15 seconds you are standing within the Killer Terror Radius and not in a chase, you gain a token up to a maximum of 2/3/4 tokens.\n\nWhen Stake Out has at least 1 token, good Skill Checks are considered great Skill Checks, consume 1 token, and grant an additional 1% bonus to generator repair progress.",
       "image": "dbd_images/perks/IconPerks_stakeOut.png",
-      "descriptionPost95": "After hiding for 15s within the Killer's Terror Radius, you earn 1 Token, up to 2/3/4. Whenever you hit a good basic Skill Check, spend 1 Token: - The good Skill Check becomes a great Skill Check. - You gain 1% more progress."
+      "descriptionPost95": "After hiding for 15s within 24m of the Killer, while in their Terror Radius, you earn 1 Token, up to 2/3/4. While you have at least 1 Token, basic Skill Checks are replaced by special Skill Checks. Special Skill Checks grant +4% more progress. Whenever you hit or miss a special Skill Check, spend 1 Token."
     },
     {
       "id": "9a392989-fabc-44be-83ba-b7822d21a379",
@@ -3398,7 +3415,7 @@ var DATABASE = {
       "type": "Survivor",
       "description": "You perform at your best when you are under extreme stress. Great Skill Check success zones when repairing and healing get 10/20/30% bigger when you are injured.",
       "image": "dbd_images/perks/IconPerks_thisIsNotHappening.png",
-      "descriptionPost95": "While injured, great basic Skill Check zones are 10/20/30% bigger."
+      "descriptionPost95": "Good basic Skill Check zones are 150/175/200% bigger."
     },
     {
       "id": "7a59d54a-7917-4877-8ca5-bc4fecd81669",
@@ -3443,7 +3460,7 @@ var DATABASE = {
       "type": "Killer",
       "description": "You recuperate faster from missed attacks made with your main weapon. The cooldown after missed basic attacks is reduced by 20/25/30%.",
       "image": "dbd_images/perks/IconPerks_unrelenting.png",
-      "descriptionPost95": "Whenever you miss a basic-attack, your cooldown is 20/25/30% shorter."
+      "descriptionPost95": "Whenever you miss a basic-attack, your missed basic-attack cooldown is 30/35/40% shorter. Your successful basic-attack cooldown is 10% shorter."
     },
     {
       "id": "a813e86c-fc29-41ed-b631-d09a089bcacc",
@@ -3470,7 +3487,7 @@ var DATABASE = {
       "type": "Survivor",
       "description": "You look over your friends even in dire situations.\n\nYou and Survivors within 16 meters recover 44/55/66% faster from the Blindness, Broken, Exhausted, Exposed, Hemorrhage, Hindered, Mangled and Oblivious status effects.\n\nSurvivors can only be affected by one Vigil's effect at a time.\n\nOnce out of range, this effect persists for 15 seconds.",
       "image": "dbd_images/perks/IconPerks_vigil.png",
-      "descriptionPost95": "All Survivors within 16m of you lose Exhausted 30/35/40% faster. This effect ends 15s after they leave your range."
+      "descriptionPost95": "All Survivors within 16m of you lose Exhausted 20/25/30% faster. This effect ends 15s after they leave your range."
     },
     {
       "id": "05d826d9-af67-4cf9-a5db-05e348d22a12",
@@ -3488,7 +3505,7 @@ var DATABASE = {
       "type": "Survivor",
       "description": "Unlocks potential in one's aura reading ability. Once all generators are powered, exit gates are revealed to you. While opening the exit gates, reveal your aura to other Survivors.\n\nWhile this perk is active, open the exit gates 8/10/12.5% faster for each Survivor still alive.",
       "image": "dbd_images/perks/IconPerks_wakeUp.png",
-      "descriptionPost95": "When all Generators are completed: - You see the Auras of Exit Gate Switches. - While opening an Exit Gate, other Survivors see your Aura. - For each Survivor alive, you open Exit Gates 8/10/12.5% faster."
+      "descriptionPost95": "When all Generators are completed: - You see the Auras of Exit Gate Switches. - While opening an Exit Gate, other Survivors see your Aura. - For each Survivor alive, you open Exit Gates 8/9/10% faster, and an additional 20% faster for each other Survivor alive."
     },
     {
       "id": "0cb402a7-dd11-4510-ac67-70955c658ee8",
@@ -3497,7 +3514,7 @@ var DATABASE = {
       "type": "Survivor",
       "description": "Helping others heightens your morale.\n\nWhen you rescue a Survivor from a hook, gain a 100% speed increase while healing others for 30/60/90 seconds.",
       "image": "dbd_images/perks/IconPerks_wellMakeIt.png",
-      "descriptionPost95": "Whenever you unhook a Survivor, for 30/60/90s, you heal other Survivors 100% faster."
+      "descriptionPost95": "Whenever you unhook a Survivor, for 70/80/90s, you heal other Survivors 100% faster."
     },
     {
       "id": "d1858747-451d-45e7-a643-34e9370a08b5",
@@ -3515,7 +3532,7 @@ var DATABASE = {
       "type": "Killer",
       "description": "You have a rudimentary understanding of The Entity's voice.\n\nSporadically hear The Entity's whisper when standing within a 48/40/32 meter range of a Survivor.",
       "image": "dbd_images/perks/IconPerks_whispers.png",
-      "descriptionPost95": "While within 48/40/32m of a Survivor, you randomly hear whispers."
+      "descriptionPost95": "While within 28/26/24m of a Survivor, you randomly hear whispers. While more than 28/26/24m away from a Survivor, gain 7% Haste."
     },
     {
       "id": "c332140b-588d-4288-a4ea-22f6655460d9",
@@ -3524,7 +3541,7 @@ var DATABASE = {
       "type": "Survivor",
       "description": "Unlocks potential in one's aura reading ability. Auras of pallets, breakable walls, and vault locations are revealed to you when within a 24/28/32 meter range.",
       "image": "dbd_images/perks/IconPerks_windowsOfOpportunity.png",
-      "descriptionPost95": "Within 24/28/32m of you: - You see the Auras of Pallets. - You see the Auras of Breakable Walls. - You see the Auras of Windows."
+      "descriptionPost95": "Within 24m of you, you see the Auras of Windows. You vault Windows 10% faster. Whenever you vault a Window, cooldown: 40/35/30s."
     },
     {
       "id": "52b3b35a-9194-4423-8351-9498c2936230",
@@ -3632,7 +3649,7 @@ var DATABASE = {
       "type": "Survivor",
       "description": "While you are in the Killer's Terror Radius or are being chased by the Killer:\n- You see the auras of the 5 closest Pallets and Windows.\n- After you drop a Pallet, you start moving 50% earlier.\n\nWhenever you drop a Pallet, Five Moves Ahead goes on cooldown for 40/35/30 seconds.",
       "image": "assets/perks/fivemovesahead.png",
-      "descriptionPost95": "While you are in the Killer's Terror Radius or chased by the Killer: - You see the Auras of the 5 closest Pallets and Windows. - After you drop a Pallet, you start moving 50% earlier. - Whenever you drop a Pallet, cooldown: 40/35/30s."
+      "descriptionPost95": "While you are in the Killer's Terror Radius or chased by the Killer: - You see the Auras of the 5 closest Pallets. - After you drop a Pallet, you start moving 50% earlier. - Whenever you drop a Pallet, cooldown: 40/35/30s."
     },
     {
       "id": "akc-perk-003-flowstate",
@@ -3641,7 +3658,7 @@ var DATABASE = {
       "type": "Survivor",
       "description": "Whenever a Generator is completed, earn 1 Token, up to 5.\n\nFor each Token, you bless and cleanse Totems 8/9/10% faster, heal 8/9/10% faster, and unhook Survivors 8/9/10% faster.",
       "image": "assets/perks/flowstate.png",
-      "descriptionPost95": "Whenever a Generator is completed, earn 1 Token, up to 5. For each Token: - You bless and cleanse Totems 8/9/10% faster. - You heal 8/9/10% faster. - You unhook Survivors 8/9/10% faster."
+      "descriptionPost95": "Whenever a Generator is completed, earn 1 Token, up to 5. For each Token: - You bless and cleanse Totems 13/14/15% faster. - You heal 13/14/15% faster. - You unhook Survivors 13/14/15% faster."
     },
     {
       "id": "k43p01-hex-scared-to-death",
@@ -3740,6 +3757,60 @@ var DATABASE = {
       "type": "Survivor",
       "description": "While next to a Totem, use Active Ability Button 1 to bless it, creating a unique Boon Totem that combines all your Boons. Generators within the Boon's range: - Regress 50% slower. - Survivors repair them 8/9/10% faster. Survivors within the Boon's range see the Auras of affected Generators.",
       "image": "dbd_images/perks/IconPerks_BoonSteadfast.png"
+    },
+    {
+      "id": "k45p01-laughingstock",
+      "name": "Laughingstock",
+      "owner": "The Terrifier",
+      "type": "Killer",
+      "description": "Survivors within 12m of a completed Generator: - Gain Exhausted. - Gain Oblivious. When they leave this range, the effect ends after 3/4/5s. You see the Auras of completed Generators.",
+      "image": "dbd_images/perks/IconPerks_Laughingstock.png",
+      "descriptionPost95": "Survivors within 12m of a completed Generator: - Gain Exhausted. - Gain Oblivious. When they leave this range, the effect ends after 3/4/5s. You see the Auras of completed Generators."
+    },
+    {
+      "id": "k45p02-kill-spree",
+      "name": "Kill Spree",
+      "owner": "The Terrifier",
+      "type": "Killer",
+      "description": "When all remaining Survivors have 2 Hook States and all Generators are completed, you can kill Survivors. While killing a Survivor, both Exit Gate Switches are blocked. Whenever you finish killing a Survivor, this ends after 12/16/20s.",
+      "image": "dbd_images/perks/IconPerks_KillSpree.png",
+      "descriptionPost95": "When all remaining Survivors have 2 Hook States and all Generators are completed, you can kill Survivors. While killing a Survivor, both Exit Gate Switches are blocked. Whenever you finish killing a Survivor, this ends after 12/16/20s."
+    },
+    {
+      "id": "k45p03-funny-business",
+      "name": "Funny Business",
+      "owner": "The Terrifier",
+      "type": "Killer",
+      "description": "Whenever you damage a Generator, you gain 10% Haste for 10s and one of the following occurs at random: - You retain your 10% Haste for 5s longer. - You get stunned for 2s. - The affected Generator is blocked for 30s. - Confetti! But nothing happens. Cooldown: 60/50/40s. The same effect cannot happen twice in a row.",
+      "image": "dbd_images/perks/IconPerks_FunnyBusiness.png",
+      "descriptionPost95": "Whenever you damage a Generator, you gain 10% Haste for 10s and one of the following occurs at random: - You retain your 10% Haste for 5s longer. - You get stunned for 2s. - The affected Generator is blocked for 30s. - Confetti! But nothing happens. Cooldown: 60/50/40s. The same effect cannot happen twice in a row."
+    },
+    {
+      "id": "s55p01-valkyrie-s-rage",
+      "name": "Valkyrie's Rage",
+      "owner": "Sienna Shaw",
+      "type": "Survivor",
+      "description": "After being chased for 40/35/30s, the next time you Pallet-stun the Killer, they are stunned for 75% longer.",
+      "image": "dbd_images/perks/IconPerks_ValkyriesRage.png",
+      "descriptionPost95": "After being chased for 40/35/30s, the next time you Pallet-stun the Killer, they are stunned for 75% longer."
+    },
+    {
+      "id": "s55p02-shared-trauma",
+      "name": "Shared Trauma",
+      "owner": "Sienna Shaw",
+      "type": "Survivor",
+      "description": "Whenever you take a protection hit, all Survivors within 12m recover from Exhausted while running for 30/35/40s. Within 32m, you see the Auras of Exhausted Survivors.",
+      "image": "dbd_images/perks/IconPerks_SharedTrauma.png",
+      "descriptionPost95": "Whenever you take a protection hit, all Survivors within 12m recover from Exhausted while running for 30/35/40s. Within 32m, you see the Auras of Exhausted Survivors."
+    },
+    {
+      "id": "s55p03-best-gift-ever",
+      "name": "Best Gift Ever",
+      "owner": "Sienna Shaw",
+      "type": "Survivor",
+      "description": "At the start of the trial, you earn 4/5/6 Tokens. The first time you drop an Item of each type, spend 1 Token, then the dropped item is consumed. Then, based on the item's type: - Flashlight: Whenever you stun the Killer, they are also blinded for 2s. - Fog Vial: Whenever you fast-vault, for 5s, your Scratch Marks disappear 50% faster. - Key: You gain +1 rummage on each chest. - Map: Auras you see for a duration last +1s. - Medkit: While healing another Survivor, you also gain healing progress at 25% speed. - Toolbox: You see the Auras of the 3 Generators closest to each other.",
+      "image": "dbd_images/perks/IconPerks_BestGiftEver.png",
+      "descriptionPost95": "At the start of the trial, you earn 4/5/6 Tokens. The first time you drop an Item of each type, spend 1 Token, then the dropped item is consumed. Then, based on the item's type: - Flashlight: Whenever you stun the Killer, they are also blinded for 2s. - Fog Vial: Whenever you fast-vault, for 5s, your Scratch Marks disappear 50% faster. - Key: You gain +1 rummage on each chest. - Map: Auras you see for a duration last +1s. - Medkit: While healing another Survivor, you also gain healing progress at 25% speed. - Toolbox: You see the Auras of the 3 Generators closest to each other."
     }
   ],
   "maps": [
@@ -4198,6 +4269,22 @@ var DATABASE = {
       "description": "A neon-drenched downtown nightmare woven from The Trickster's subconscious. Shops, street food stalls, and a nightclub twist together into a surreal performance space where the Entity exposes the fractured memories behind Ji-Woon Hak's fame.",
       "dlc": "all-kill-comeback",
       "image": "assets/maps/trickstersdelusion.png"
+    },
+    {
+      "id": "b1449806-4191-4df6-b122-4dc2158f0138",
+      "name": "Dead Sands",
+      "realm": "Forsaken Boneyard",
+      "description": "An open desert graveyard in Forsaken Boneyard, centered on the Killer Shack rather than the Eyrie. Stone sentinels overlook the site of Carmina Mora's suffering.",
+      "dlc": "Ion",
+      "image": "dbd_images/maps/IconMap_Ice_Level01.png"
+    },
+    {
+      "id": "7857aa27-84ee-46cf-85ab-91f94084937b",
+      "name": "Hartshorne Mall",
+      "realm": "The Subdivisions",
+      "description": "A shopping mall in The Subdivisions, inspired by Dwight Fairfield's childhood trauma. Dwight lost his parents here at the age of five, behind a door marked 'Employees Only'.",
+      "dlc": "Waffle",
+      "image": "dbd_images/maps/hartshorne_mall.png"
     }
   ],
   "realms": [
@@ -4363,7 +4450,6 @@ var DATABASE = {
       "image": "dbd_images/maps/IconMap_Swp_GrimPantry.png",
       "maps": [
         "de355d2e-1a15-4b6c-aea4-0cf8d778c973",
-        "70c50980-678c-4286-9c5c-d98efab39877",
         "63cb0c99-d18b-4148-add1-f0118deb55de"
       ]
     },
@@ -4398,6 +4484,14 @@ var DATABASE = {
       "image": "assets/maps/sleeplessdistrict.png",
       "maps": [
         "tricksters-delusion-map"
+      ]
+    },
+    {
+      "id": "b5dbf97c-80ec-4e31-aef5-6fc0a7d2b4ee",
+      "name": "The Subdivisions",
+      "image": "dbd_images/maps/subdivisions_realm.png",
+      "maps": [
+        "7857aa27-84ee-46cf-85ab-91f94084937b"
       ]
     }
   ],
@@ -5019,7 +5113,7 @@ var DATABASE = {
       "name": "Void Crystal",
       "type": "item",
       "itemType": "firecracker",
-      "description": "Cold to the touch, the crystal vibrates from the force contained within.1 charge.\n\nWhen shattered, the Void Crystal releases thick smoke with an expanding radius of up to 4 meters.Survivors within 6 meters of the smoke do not leave scratch marks.The smoke dissipates 8 seconds after reaching it maximum size.",
+      "description": "Haunted by Daylight 2026 event item. Survivors start with a reusable Void Crystal. Spend 4 Void Energy to create vision-obscuring smoke, or 8 to place it on a non-regressing Generator for remote repair at 0.8 charges per second for 30 seconds. The Crystal returns after repair completes or the Killer destroys it. While deployed, it cannot be used and Void Energy cannot be collected.",
       "role": "survivor",
       "rarity": "common",
       "bloodweb": false,
@@ -5701,6 +5795,19 @@ var DATABASE = {
       "bloodweb": false,
       "event": null,
       "image": "dbd_images/powers/the_judgment_power.png"
+    },
+    {
+      "id": "poweritem-item-k45power",
+      "internalId": "Item_K45Power",
+      "name": "Bag of Toys",
+      "type": "power",
+      "itemType": null,
+      "description": "Hold the Ability button to open your Bag of Toys and select one of two random Toys. The Bag of Toys enters a cooldown state and cannot be opened again until it expires. Special Items: Toys Toys damage healthy Survivors and inflict injured Survivors with a Torture effect. Hold the Power button to ready a Toy and tap the Attack button to use it. Each Toy is single-use. Acid Bottle: Throw Acid Bottles at Survivors or create Acid Puddles. Causes the Acid Torture effect. Flail: Perform a sweeping attack that can strike over certain obstacles. Causes the Flayed Torture effect. Handgun: Fire a bullet. Causes the Gunshot Torture effect. Flamethrower: Shoot a stream of fire that can inflame Pallets, Windows, and Generators. Causes the Burning Torture effect. Bike Horn: Reveal Survivors with Killer Instinct and apply Oblivious for X seconds. Reset the timer on any active Torture effects. A Survivor afflicted with a Torture effect is downed when struck by a different Torture effect. They are also afflicted with the Terrified status effect. Special Action: Taunt Press the Ability button to Taunt. Taunting a Terrified Survivor who is hooked or downed grants 1 point of Deadliness to all Toys. This removes the Survivor's Terrified status effect. Deadliness When a Toy applies the Torture status effect, it gains one point of Deadliness. Upon reaching maximum Deadliness, the Toy can down injured Survivors. When the Bike Horn reaches maximum Deadliness it will interrupt any Survivors repairing a Generator or healing, and instantly regress their progress.",
+      "role": "killer",
+      "rarity": "common",
+      "bloodweb": false,
+      "event": null,
+      "image": "dbd_images/powers/the_terrifier_power.png"
     }
   ],
   "offerings": [
@@ -22792,6 +22899,326 @@ var DATABASE = {
       "rarity": "visceral",
       "bloodweb": true,
       "image": "dbd_images/addons/iconaddon_mirrorofthecreators.png"
+    },
+    {
+      "id": "addon-addon-k45-01",
+      "internalId": "Addon_K45_01",
+      "name": "Blackened Heart",
+      "type": "poweraddon",
+      "itemType": null,
+      "parents": [
+        "Item_K45Power"
+      ],
+      "killerName": "The Terrifier",
+      "description": "A still-beating heart, dark and crawling with worms. After Taunting a Terrified Survivor, the next time you down a Survivor with a Toy, that Toy gains 1 extra Deadliness point.",
+      "role": "killer",
+      "rarity": "common",
+      "bloodweb": true,
+      "image": "dbd_images/addons/iconaddon_blackenedheart.png"
+    },
+    {
+      "id": "addon-addon-k45-02",
+      "internalId": "Addon_K45_02",
+      "name": "Wacky Jacks",
+      "type": "poweraddon",
+      "itemType": null,
+      "parents": [
+        "Item_K45Power"
+      ],
+      "killerName": "The Terrifier",
+      "description": "110% of your recommended daily intake of sugar. The amount of Deadliness required for a Toy to reach Maximum Deadliness will not exceed 5 points.",
+      "role": "killer",
+      "rarity": "veryrare",
+      "bloodweb": true,
+      "image": "dbd_images/addons/iconaddon_wackyjacks.png"
+    },
+    {
+      "id": "addon-addon-k45-03",
+      "internalId": "Addon_K45_03",
+      "name": "Bottle of Bleach",
+      "type": "poweraddon",
+      "itemType": null,
+      "parents": [
+        "Item_K45Power"
+      ],
+      "killerName": "The Terrifier",
+      "description": "Causes agonizing pain when applied to wounds. And kills 99.9% of household bacteria! Decreases Torture 's decay rate by 15%.",
+      "role": "killer",
+      "rarity": "common",
+      "bloodweb": true,
+      "image": "dbd_images/addons/iconaddon_bottleofbleach.png"
+    },
+    {
+      "id": "addon-addon-k45-04",
+      "internalId": "Addon_K45_04",
+      "name": "Allie's Scalp",
+      "type": "poweraddon",
+      "itemType": null,
+      "parents": [
+        "Item_K45Power"
+      ],
+      "killerName": "The Terrifier",
+      "description": "The most horrifying moments start with a simple cut. Once per trial, downing a Tortured Survivor with a basic-attack applies Terrified.",
+      "role": "killer",
+      "rarity": "common",
+      "bloodweb": true,
+      "image": "dbd_images/addons/iconaddon_alliesscalp.png"
+    },
+    {
+      "id": "addon-addon-k45-05",
+      "internalId": "Addon_K45_05",
+      "name": "Burnt Wings",
+      "type": "poweraddon",
+      "itemType": null,
+      "parents": [
+        "Item_K45Power"
+      ],
+      "killerName": "The Terrifier",
+      "description": "Everything Sienna held dear went up in flames. Increases the duration of Flames by 5 seconds. When you Torture a Survivor, the Bag of Toys is guaranteed to contain the Flamethrower on the next search.",
+      "role": "killer",
+      "rarity": "uncommon",
+      "bloodweb": true,
+      "image": "dbd_images/addons/iconaddon_burntwings.png"
+    },
+    {
+      "id": "addon-addon-k45-06",
+      "internalId": "Addon_K45_06",
+      "name": "Brooke's Pustule",
+      "type": "poweraddon",
+      "itemType": null,
+      "parents": [
+        "Item_K45Power"
+      ],
+      "killerName": "The Terrifier",
+      "description": "A weeping blister that bubbled as acid ate through Brooke's face. Increases the size of the Acid Puddle by up to 100% based on the distance the Acid falls, reaching its maximum after falling 6 meters. When you Torture a Survivor, the Bag of Toys is guaranteed to contain the Acid Bottle on the next search.",
+      "role": "killer",
+      "rarity": "uncommon",
+      "bloodweb": true,
+      "image": "dbd_images/addons/iconaddon_brookspustule.png"
+    },
+    {
+      "id": "addon-addon-k45-07",
+      "internalId": "Addon_K45_07",
+      "name": "Bloodstained Bullet",
+      "type": "poweraddon",
+      "itemType": null,
+      "parents": [
+        "Item_K45Power"
+      ],
+      "killerName": "The Terrifier",
+      "description": "A bloody bullet that was lodged in Tara's corpse. Shooting a Survivor with the Handgun from farther than 16m grants 10% Haste for 10 seconds. When you Torture a Survivor, the Bag of Toys is guaranteed to contain the Handgun on the next search.",
+      "role": "killer",
+      "rarity": "uncommon",
+      "bloodweb": true,
+      "image": "dbd_images/addons/iconaddon_bloodstainedbullet.png"
+    },
+    {
+      "id": "addon-addon-k45-08",
+      "internalId": "Addon_K45_08",
+      "name": "Sienna's Flesh",
+      "type": "poweraddon",
+      "itemType": null,
+      "parents": [
+        "Item_K45Power"
+      ],
+      "killerName": "The Terrifier",
+      "description": "A strip of skin torn from Sienna during a brutal beating. Increases the Flail 's maximum reach by 20%. When you Torture a Survivor, the Bag of Toys is guaranteed to contain the Flail on the next search.",
+      "role": "killer",
+      "rarity": "uncommon",
+      "bloodweb": true,
+      "image": "dbd_images/addons/iconaddon_siennasflesh.png"
+    },
+    {
+      "id": "addon-addon-k45-09",
+      "internalId": "Addon_K45_09",
+      "name": "Shiny Tricycle",
+      "type": "poweraddon",
+      "itemType": null,
+      "parents": [
+        "Item_K45Power"
+      ],
+      "killerName": "The Terrifier",
+      "description": "Three wheels means you'll maintain your balance on the bloodiest of floors. When multiple Survivors are detected by the Bike Horn, reveal the Aura of all other Survivors for 5 seconds. When you Torture a Survivor, the Bag of Toys is guaranteed to contain the Bike Horn on the next search.",
+      "role": "killer",
+      "rarity": "uncommon",
+      "bloodweb": true,
+      "image": "dbd_images/addons/iconaddon_shinytricycle.png"
+    },
+    {
+      "id": "addon-addon-k45-10",
+      "internalId": "Addon_K45_10",
+      "name": "Victoria's Eye",
+      "type": "poweraddon",
+      "itemType": null,
+      "parents": [
+        "Item_K45Power"
+      ],
+      "killerName": "The Terrifier",
+      "description": "It's a bit digested but otherwise still good. Directly hitting a Survivor with Fire or Acid reveals their Aura for 5 seconds.",
+      "role": "killer",
+      "rarity": "rare",
+      "bloodweb": true,
+      "image": "dbd_images/addons/iconaddon_victoriaseye.png"
+    },
+    {
+      "id": "addon-addon-k45-11",
+      "internalId": "Addon_K45_11",
+      "name": "Dead Opossum",
+      "type": "poweraddon",
+      "itemType": null,
+      "parents": [
+        "Item_K45Power"
+      ],
+      "killerName": "The Terrifier",
+      "description": "A lifeless carcass that still holds plenty of entertainment value. Hitting a healthy Survivor with the Handgun or Flail causes all other Survivors within 24m to scream and reveal their location for 3 seconds.",
+      "role": "killer",
+      "rarity": "rare",
+      "bloodweb": true,
+      "image": "dbd_images/addons/iconaddon_deadopossum.png"
+    },
+    {
+      "id": "addon-addon-k45-12",
+      "internalId": "Addon_K45_12",
+      "name": "Candy Head Bowl",
+      "type": "poweraddon",
+      "itemType": null,
+      "parents": [
+        "Item_K45Power"
+      ],
+      "killerName": "The Terrifier",
+      "description": "Dig deep into Mom's skull and grab a treat. When a Survivor is detected with the Bike Horn, reset the Bag of Toys ' cooldown.",
+      "role": "killer",
+      "rarity": "rare",
+      "bloodweb": true,
+      "image": "dbd_images/addons/iconaddon_candyheadbowl.png"
+    },
+    {
+      "id": "addon-addon-k45-13",
+      "internalId": "Addon_K45_13",
+      "name": "Mike's Phone",
+      "type": "poweraddon",
+      "itemType": null,
+      "parents": [
+        "Item_K45Power"
+      ],
+      "killerName": "The Terrifier",
+      "description": "It's busted, just like Mike's head. Hitting a non-regressing Generator with a Toy special-breaks it.",
+      "role": "killer",
+      "rarity": "common",
+      "bloodweb": true,
+      "image": "dbd_images/addons/iconaddon_mikesphone.png"
+    },
+    {
+      "id": "addon-addon-k45-14",
+      "internalId": "Addon_K45_14",
+      "name": "Thornton Salt",
+      "type": "poweraddon",
+      "itemType": null,
+      "parents": [
+        "Item_K45Power"
+      ],
+      "killerName": "The Terrifier",
+      "description": "This calls for more than a pinch. While injured Survivors are Tortured, they gain Mangled and Hemorrhage. These effects linger for 40 seconds after Torture is removed.",
+      "role": "killer",
+      "rarity": "rare",
+      "bloodweb": true,
+      "image": "dbd_images/addons/iconaddon_thorntonsalt.png"
+    },
+    {
+      "id": "addon-addon-k45-15",
+      "internalId": "Addon_K45_15",
+      "name": "Duct Tape",
+      "type": "poweraddon",
+      "itemType": null,
+      "parents": [
+        "Item_K45Power"
+      ],
+      "killerName": "The Terrifier",
+      "description": "Made for restraining victims but could probably be used to keep things in place. Equipping a Toy within 0.5 seconds of opening the Bag of Toys reduces its cooldown by 4 seconds.",
+      "role": "killer",
+      "rarity": "visceral",
+      "bloodweb": true,
+      "image": "dbd_images/addons/iconaddon_ducttape.png"
+    },
+    {
+      "id": "addon-addon-k45-16",
+      "internalId": "Addon_K45_16",
+      "name": "Art Crispies",
+      "type": "poweraddon",
+      "itemType": null,
+      "parents": [
+        "Item_K45Power"
+      ],
+      "killerName": "The Terrifier",
+      "description": "A surprise in every box! Whenever you Torture a Survivor, you both gain a random amount of Haste between 5% and 15% for 5 seconds.",
+      "role": "killer",
+      "rarity": "veryrare",
+      "bloodweb": true,
+      "image": "dbd_images/addons/iconaddon_artcrispies.png"
+    },
+    {
+      "id": "addon-addon-k45-17",
+      "internalId": "Addon_K45_17",
+      "name": "Explosive Gift",
+      "type": "poweraddon",
+      "itemType": null,
+      "parents": [
+        "Item_K45Power"
+      ],
+      "killerName": "The Terrifier",
+      "description": "A disarmingly joyful gift that's sure to be a blast. For each Toy with maximum Deadliness, reduce your Terror Radius by 12%.",
+      "role": "killer",
+      "rarity": "veryrare",
+      "bloodweb": true,
+      "image": "dbd_images/addons/iconaddon_explosivegift.png"
+    },
+    {
+      "id": "addon-addon-k45-18",
+      "internalId": "Addon_K45_18",
+      "name": "Jonathan's Skull",
+      "type": "poweraddon",
+      "itemType": null,
+      "parents": [
+        "Item_K45Power"
+      ],
+      "killerName": "The Terrifier",
+      "description": "The bespectacled skull of Sienna's brother. Hilarious! Damaging or Torturing a Survivor with a Toy grants a Token, up to 5. Taunting spends all Tokens then, if at least 1 Token was spent, reveals the Auras of all Survivors within 10 meters plus 5 meters per Token for 6 seconds.",
+      "role": "killer",
+      "rarity": "veryrare",
+      "bloodweb": true,
+      "image": "dbd_images/addons/iconaddon_jonathansskull.png"
+    },
+    {
+      "id": "addon-addon-k45-19",
+      "internalId": "Addon_K45_19",
+      "name": "Emily",
+      "type": "poweraddon",
+      "itemType": null,
+      "parents": [
+        "Item_K45Power"
+      ],
+      "killerName": "The Terrifier",
+      "description": "A small porcelain doll that must be wondering where Mommy went. Toys available in the Bag of Toys appear in a set order: Bike Horn, Handgun, Flamethrower, Flail, Acid Bottle.",
+      "role": "killer",
+      "rarity": "rare",
+      "bloodweb": true,
+      "image": "dbd_images/addons/iconaddon_emily.png"
+    },
+    {
+      "id": "addon-addon-k45-20",
+      "internalId": "Addon_K45_20",
+      "name": "The Ninth Circle",
+      "type": "poweraddon",
+      "itemType": null,
+      "parents": [
+        "Item_K45Power"
+      ],
+      "killerName": "The Terrifier",
+      "description": "Sadistic, creepy, and shockingly gory. What kind of person would be interested in this? Each time you Taunt a Terrified Survivor for the first time, gain a Token, up to 4. When the Exit Gates are powered, if you have 4 Tokens, reduce the cooldown of the Bag of Toys to 1 second.",
+      "role": "killer",
+      "rarity": "visceral",
+      "bloodweb": true,
+      "image": "dbd_images/addons/iconaddon_theninthcircle.png"
     }
   ]
 };
