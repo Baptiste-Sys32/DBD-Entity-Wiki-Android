@@ -18,6 +18,7 @@ SPEC = importlib.util.spec_from_file_location("smoke_test", pathlib.Path(__file_
 smoke = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(smoke)
 
+NAME = "saved-data-test"
 BUILD = {"id": "b1", "name": "My build", "role": "Survivor", "perks": [], "tags": []}
 MATCH = {"id": "m1", "role": "Survivor", "result": "Escaped"}
 
@@ -219,9 +220,9 @@ async def run_scenario(base_url, scenario):
             try:
                 await evaluate(ws, scenario["check"], 7)
             except RuntimeError as error:
-                raise RuntimeError(f"saved-data-test: {scenario['label']}: {error}") from None
+                raise RuntimeError(f"{NAME}: {scenario['label']}: {error}") from None
         await smoke.cdp_send(browser_ws, "Target.closeTarget", {"targetId": target_id}, message_id=8)
-    print(f"saved-data-test: passed {scenario['label']}")
+    print(f"{NAME}: passed {scenario['label']}")
 
 
 def main():
@@ -242,7 +243,7 @@ def main():
         smoke.wait_for_debug_port()
         for scenario in SCENARIOS:
             asyncio.run(run_scenario(base_url, scenario))
-        print(f"saved-data-test: passed {len(SCENARIOS)} scenarios")
+        print(f"{NAME}: passed {len(SCENARIOS)} scenarios")
     finally:
         server.shutdown()
         server.server_close()
