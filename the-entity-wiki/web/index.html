@@ -1995,26 +1995,119 @@
         return acc;
       }, {})
     });
-    const loadFromStorage = (key, fallback) => {
+    // Saved-data safety. A record that cannot be read is never overwritten: its raw text is
+    // kept under DAMAGED_PREFIX, and the copy from the last good start is used instead.
+    const DAMAGED_PREFIX = 'dbd_damaged:';
+    const LAST_GOOD_PREFIX = 'dbd_lastgood:';
+    const STORAGE_LABELS = {
+      [STORAGE_KEYS.builds]: 'builds',
+      [STORAGE_KEYS.matches]: 'matches',
+      [STORAGE_KEYS.progression]: 'progress',
+      [STORAGE_KEYS.settings]: 'settings and favorites',
+      [STORAGE_KEYS.notes]: 'notes',
+      [STORAGE_KEYS.lastContext]: 'match preferences',
+      [STORAGE_KEYS.worldle]: 'wordle games',
+      [STORAGE_KEY_ACHIEVEMENTS]: 'achievements'
+    };
+    const LIST_STORAGE_KEYS = [STORAGE_KEYS.builds, STORAGE_KEYS.matches];
+    const storageIncidents = new Map();
+    const writeProtectedKeys = new Set();
+    const listStorageKeys = (prefix) => {
       try {
-        const raw = localStorage.getItem(key);
-        if (!raw) return fallback;
-        return JSON.parse(raw);
+        return Object.keys(localStorage).filter((key) => key.startsWith(prefix));
       } catch (err) {
-        console.warn('Failed to parse local storage for', key, err);
+        return [];
+      }
+    };
+    const parseStoredRecord = (key, raw) => {
+      if (!raw) return null;
+      try {
+        const value = JSON.parse(raw);
+        const isUsable = value && typeof value === 'object' && Array.isArray(value) === LIST_STORAGE_KEYS.includes(key);
+        return isUsable ? value : null;
+      } catch (err) {
+        return null;
+      }
+    };
+    const keepDamagedRecord = (key, raw) => {
+      if (!raw) return true;
+      const prefix = `${DAMAGED_PREFIX}${key}:`;
+      if (listStorageKeys(prefix).some((entry) => localStorage.getItem(entry) === raw)) return true;
+      try {
+        localStorage.setItem(`${prefix}${Date.now()}`, raw);
+        return true;
+      } catch (err) {
+        console.warn('Failed to keep damaged record for', key, err);
+        return false;
+      }
+    };
+    const loadFromStorage = (key, fallback) => {
+      let raw;
+      try {
+        raw = localStorage.getItem(key);
+      } catch (err) {
+        console.warn('Failed to read local storage for', key, err);
         return fallback;
       }
+      if (raw === null) return fallback;
+      const value = parseStoredRecord(key, raw);
+      if (value) {
+        try {
+          if (localStorage.getItem(LAST_GOOD_PREFIX + key) !== raw) localStorage.setItem(LAST_GOOD_PREFIX + key, raw);
+        } catch (err) {
+          // No room for a second copy. The record itself is still intact.
+        }
+        return value;
+      }
+      const kept = keepDamagedRecord(key, raw);
+      if (!kept) writeProtectedKeys.add(key);
+      const lastGood = parseStoredRecord(key, localStorage.getItem(LAST_GOOD_PREFIX + key));
+      storageIncidents.set(key, { recovered: Boolean(lastGood), kept });
+      return lastGood || fallback;
     };
     const saveToStorage = (key, value) => {
       try {
-        localStorage.setItem(key, JSON.stringify(value));
+        if (writeProtectedKeys.has(key)) throw new Error('The damaged record could not be copied, so it is not overwritten.');
+        const text = JSON.stringify(value);
+        try {
+          localStorage.setItem(key, text);
+        } catch (err) {
+          // Out of space: current data matters more than the second copies.
+          const copies = listStorageKeys(LAST_GOOD_PREFIX);
+          if (!copies.length) throw err;
+          copies.forEach((entry) => localStorage.removeItem(entry));
+          localStorage.setItem(key, text);
+        }
+        return true;
       } catch (err) {
         console.warn('Failed to save local storage for', key, err);
         try {
           window.dispatchEvent(new CustomEvent('dbd-storage-save-error', { detail: { key } }));
         } catch (eventErr) {
         }
+        return false;
       }
+    };
+    const readDamagedRecords = () => listStorageKeys(DAMAGED_PREFIX).reduce((acc, entry) => {
+      acc[entry.slice(DAMAGED_PREFIX.length)] = localStorage.getItem(entry);
+      return acc;
+    }, {});
+    const describeStorageIncidents = () => {
+      const describe = (wanted) => [...storageIncidents]
+        .filter(([, incident]) => incident.recovered === wanted)
+        .map(([key]) => STORAGE_LABELS[key] || key)
+        .join(', ');
+      const recovered = describe(true);
+      const lost = describe(false);
+      const lines = [];
+      if (recovered) lines.push(`Could not read your saved ${recovered}. The app went back to the copy from the last time it opened, so your latest changes may be missing.`);
+      if (lost) lines.push(`Could not read your saved ${lost}, and there is no earlier copy. That part starts empty.`);
+      if ([...storageIncidents.values()].every((incident) => incident.kept)) {
+        lines.push('The unreadable data is kept and goes into your next backup file. See Settings, Data Backup.');
+      } else {
+        lines.push('The device has no room for a copy of the unreadable data. New changes to that part are not saved until you free up space and reopen the app.');
+      }
+      return lines.join('\n\n');
     };
     const uuid = () => (crypto?.randomUUID ? crypto.randomUUID() : `id-${Date.now().toString(36)}-${Math.random().toString(16).slice(2)}`);
     const showAppDialog = (message, { title = null, confirmLabel = 'OK', cancelLabel = null, danger = false } = {}) => {
@@ -2426,6 +2519,7 @@
       notes,
       worldleState,
       matchPrefs,
+      damaged = {},
       appVersion = '',
       gameVersion = '',
       lastSynced = ''
@@ -2445,8 +2539,39 @@
         notes: normalizeNotesStore(notes),
         worldle: normalizeWorldleState(worldleState),
         lastContext: normalizeMatchPrefs(matchPrefs)
-      }
+      },
+      ...(Object.keys(damaged).length ? { damaged } : {})
     });
+    // Reads storage directly and skips normalizing, so it also works when the app itself cannot start.
+    const createBackupPayloadFromStorage = () => {
+      const damaged = readDamagedRecords();
+      const read = (key) => {
+        const raw = localStorage.getItem(key);
+        const value = parseStoredRecord(key, raw);
+        if (value || raw === null) return value || undefined;
+        damaged[`${key}:current`] = raw;
+        return parseStoredRecord(key, localStorage.getItem(LAST_GOOD_PREFIX + key)) || undefined;
+      };
+      const legacyAchievements = read(STORAGE_KEY_ACHIEVEMENTS);
+      const progression = read(STORAGE_KEYS.progression);
+      return {
+        schemaVersion: APP_BACKUP_SCHEMA_VERSION,
+        exportedAt: new Date().toISOString(),
+        meta: typeof META === 'undefined' ? {} : { appVersion: META.appVersion, gameVersion: META.gameVersion, lastSynced: META.lastSynced },
+        data: {
+          settings: read(STORAGE_KEYS.settings),
+          builds: read(STORAGE_KEYS.builds),
+          matches: read(STORAGE_KEYS.matches),
+          progression: legacyAchievements
+            ? { ...progression, achievements: { ...legacyAchievements, ...progression?.achievements } }
+            : progression,
+          notes: read(STORAGE_KEYS.notes),
+          worldle: read(STORAGE_KEYS.worldle),
+          lastContext: read(STORAGE_KEYS.lastContext)
+        },
+        ...(Object.keys(damaged).length ? { damaged } : {})
+      };
+    };
     const summarizeAppBackupPayload = (payload) => {
       const data = payload?.data && typeof payload.data === 'object' ? payload.data : {};
       const progression = normalizeProgression(data.progression);
@@ -2523,6 +2648,22 @@
       link.click();
       document.body.removeChild(link);
       window.setTimeout(() => URL.revokeObjectURL(url), 0);
+    };
+    // Android's WebView ignores download links, so the app asks Android where to save the file.
+    const saveBackupFile = async (payload) => {
+      try {
+        const filename = buildBackupFilename(payload);
+        const text = JSON.stringify(payload, null, 2);
+        if (!window.Capacitor?.isNativePlatform?.()) {
+          downloadTextFile(filename, text);
+          return;
+        }
+        const result = await window.Capacitor.Plugins.BackupFile.save({ filename, text });
+        if (result?.saved) await appAlert('Backup file saved.');
+      } catch (err) {
+        console.warn('Failed to save backup file', err);
+        await appAlert('Could not save the backup file. Free up space or pick another folder, then try again.');
+      }
     };
     const buildDataLookups = ({ killers = [], survivors = [], perks = [], maps = [], builds = [] }) => {
       const charactersById = {};
@@ -10410,7 +10551,7 @@
         </span>
       </button>
     );
-    const SettingsView = ({ onBack, settings, setSettings, backupSummary, onCopyBackup, onDownloadBackup, onRestoreBackup }) => {
+    const SettingsView = ({ onBack, settings, setSettings, backupSummary, onCopyBackup, onDownloadBackup, onRestoreBackup, damagedRecords = {}, onRemoveDamagedRecords }) => {
       const updateSetting = (field, value) => setSettings((prev) => {
         return { ...prev, [field]: value };
       });
@@ -10567,10 +10708,18 @@
               <input
                 ref={backupFileInputRef}
                 type="file"
-                accept=".json,application/json,text/json"
+                accept=".json,application/json,text/json,text/plain,application/octet-stream"
                 className="hidden"
                 onChange={handleBackupFileChange}
               />
+              {Object.keys(damagedRecords).length > 0 && (
+                <div style={{ marginTop: 16 }}>
+                  <p className="cx-prose">
+                    Unreadable data is kept on this device: <b>{[...new Set(Object.keys(damagedRecords).map((entry) => STORAGE_LABELS[entry.split(':')[0]] || entry))].join(', ')}</b>. Backup files include it.
+                  </p>
+                  <button onClick={onRemoveDamagedRecords} className="ghostbtn danger">Remove Unreadable Data</button>
+                </div>
+              )}
               <div style={{ marginTop: 16 }}>
                 <div className="flex items-center justify-between gap-3">
                   <p className="cx-grp" style={{ marginTop: 0 }}>Restore from Backup</p>
@@ -12009,7 +12158,7 @@
       };
       const toggleFavoritePerk = (perkId) => toggleFavorite('Perk', perkId);
       const initialSettings = useMemo(() => normalizeSettings(loadFromStorage(STORAGE_KEYS.settings, DEFAULT_SETTINGS)), []);
-      const initialBuilds = useMemo(() => loadFromStorage(STORAGE_KEYS.builds, []), []);
+      const initialBuilds = useMemo(() => loadFromStorage(STORAGE_KEYS.builds, []).filter((build) => build && typeof build === 'object'), []);
       const legacyAchievementState = useMemo(() => loadFromStorage(STORAGE_KEY_ACHIEVEMENTS, {}), []);
       const initialProgression = useMemo(() => normalizeProgression(loadFromStorage(STORAGE_KEYS.progression, DEFAULT_PROGRESSION), legacyAchievementState), [legacyAchievementState]);
       const initialLookups = useMemo(() => buildDataLookups({ killers, survivors, perks, maps, builds: initialBuilds }), [killers, survivors, perks, maps, initialBuilds]);
@@ -12110,19 +12259,27 @@
           window.clearTimeout(timer);
         };
       }, []);
-      useEffect(() => saveToStorage(STORAGE_KEYS.settings, settings), [settings]);
-      useEffect(() => saveToStorage(STORAGE_KEYS.builds, builds), [builds]);
-      useEffect(() => saveToStorage(STORAGE_KEYS.matches, matches), [matches]);
-      useEffect(() => saveToStorage(STORAGE_KEYS.progression, progression), [progression]);
-      useEffect(() => saveToStorage(STORAGE_KEYS.notes, notes), [notes]);
-      useEffect(() => saveToStorage(STORAGE_KEYS.worldle, worldleState), [worldleState]);
-      useEffect(() => saveToStorage(STORAGE_KEYS.lastContext, matchPrefs), [matchPrefs]);
+      useEffect(() => { saveToStorage(STORAGE_KEYS.settings, settings); }, [settings]);
+      useEffect(() => { saveToStorage(STORAGE_KEYS.builds, builds); }, [builds]);
+      useEffect(() => { saveToStorage(STORAGE_KEYS.matches, matches); }, [matches]);
       useEffect(() => {
+        // The old achievements record is merged into progression. Drop it only once that is saved.
+        if (!saveToStorage(STORAGE_KEYS.progression, progression)) return;
+        if (writeProtectedKeys.has(STORAGE_KEY_ACHIEVEMENTS)) return;
         try {
           localStorage.removeItem(STORAGE_KEY_ACHIEVEMENTS);
+          localStorage.removeItem(LAST_GOOD_PREFIX + STORAGE_KEY_ACHIEVEMENTS);
         } catch (err) {
           console.warn('Failed to remove legacy achievements key', err);
         }
+      }, [progression]);
+      useEffect(() => { saveToStorage(STORAGE_KEYS.notes, notes); }, [notes]);
+      useEffect(() => { saveToStorage(STORAGE_KEYS.worldle, worldleState); }, [worldleState]);
+      useEffect(() => { saveToStorage(STORAGE_KEYS.lastContext, matchPrefs); }, [matchPrefs]);
+      useEffect(() => {
+        if (!storageIncidents.size) return;
+        appAlert(describeStorageIncidents());
+        storageIncidents.clear();
       }, []);
       useEffect(() => {
         let listenerHandle;
@@ -12267,6 +12424,13 @@
         setMatches(prev => [record, ...prev]);
         if (record.buildId) markBuildUsed(record.buildId);
       };
+      const [damagedRecords, setDamagedRecords] = useState(readDamagedRecords);
+      const removeDamagedRecords = useCallback(async () => {
+        const confirmed = await appConfirm('Delete the unreadable data from this device? Save a backup file first if you want to keep it.', { title: 'Remove unreadable data', confirmLabel: 'Delete', danger: true });
+        if (!confirmed) return;
+        listStorageKeys(DAMAGED_PREFIX).forEach((key) => localStorage.removeItem(key));
+        setDamagedRecords({});
+      }, []);
       const appBackupPayload = useMemo(() => createAppBackupPayload({
         settings,
         builds,
@@ -12275,10 +12439,11 @@
         notes,
         worldleState,
         matchPrefs,
+        damaged: damagedRecords,
         appVersion: META.appVersion,
         gameVersion: META.gameVersion,
         lastSynced: META.lastSynced
-      }), [settings, builds, matches, progression, notes, worldleState, matchPrefs]);
+      }), [settings, builds, matches, progression, notes, worldleState, matchPrefs, damagedRecords]);
       const appBackupSummary = useMemo(() => summarizeAppBackupPayload(appBackupPayload), [appBackupPayload]);
       const copyAppBackup = useCallback(() => {
         const text = JSON.stringify(appBackupPayload, null, 2);
@@ -12291,13 +12456,12 @@
           .catch(() => appAlert('Could not copy the backup. Use Download Backup File instead.'));
       }, [appBackupPayload]);
       const downloadAppBackup = useCallback(() => {
-        const text = JSON.stringify(appBackupPayload, null, 2);
-        downloadTextFile(buildBackupFilename(appBackupPayload), text);
+        saveBackupFile(appBackupPayload);
       }, [appBackupPayload]);
       const restoreAppBackup = useCallback((payload) => {
         const backupData = payload?.data && typeof payload.data === 'object' ? payload.data : {};
         const restoredSettings = normalizeSettings(backupData.settings);
-        const restoredBuilds = Array.isArray(backupData.builds) ? backupData.builds : [];
+        const restoredBuilds = Array.isArray(backupData.builds) ? backupData.builds.filter((build) => build && typeof build === 'object') : [];
         const restoredProgression = normalizeProgression(backupData.progression);
         const restoredNotes = normalizeNotesStore(backupData.notes);
         const restoredWorldle = normalizeWorldleState(backupData.worldle);
@@ -12417,7 +12581,7 @@
           case 'quotes':
             return <CommunityContentView onBack={() => setView('home')} communityContent={communityContent} />;
           case 'timeline': return <TimelineView onBack={() => setView('home')} setView={setView} killers={killers} survivors={survivors} theme={theme} />;
-          case 'settings': return <SettingsView onBack={() => setView('home')} settings={settings} setSettings={setSettings} backupSummary={appBackupSummary} onCopyBackup={copyAppBackup} onDownloadBackup={downloadAppBackup} onRestoreBackup={restoreAppBackup} />;
+          case 'settings': return <SettingsView onBack={() => setView('home')} settings={settings} setSettings={setSettings} backupSummary={appBackupSummary} onCopyBackup={copyAppBackup} onDownloadBackup={downloadAppBackup} onRestoreBackup={restoreAppBackup} damagedRecords={damagedRecords} onRemoveDamagedRecords={removeDamagedRecords} />;
           case 'profile': {
             const profileChar = allCharactersById.get(viewContext.characterId);
             if (!profileChar) {
@@ -12556,7 +12720,15 @@
                 Reload App
               </button>
               <button
-                onClick={() => {
+                onClick={() => saveBackupFile(createBackupPayloadFromStorage())}
+                style={{ padding: '10px 24px', borderRadius: 12, background: 'rgba(255,255,255,0.08)', border: '1px solid rgba(255,255,255,0.15)', color: '#e5e7eb', cursor: 'pointer', fontSize: 14 }}
+              >
+                Save a Backup File
+              </button>
+              <button
+                onClick={async () => {
+                  const confirmed = await appConfirm('This deletes all your builds, matches, notes, progress and settings from this device. It cannot be undone. Save a backup file first.', { title: 'Clear saved data', confirmLabel: 'Delete All', danger: true });
+                  if (!confirmed) return;
                   try {
                     Object.keys(localStorage)
                       .filter((key) => key.startsWith('dbd_'))
@@ -12581,7 +12753,8 @@
       console.error('[unhandledrejection]', event?.reason);
     });
     if (typeof DATABASE === 'undefined') {
-      document.getElementById('root').innerHTML = '<div style="padding:40px;text-align:center;color:#e5e7eb;background:#090b11;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;font-family:sans-serif"><h2 style="font-size:22px;font-weight:700">Game data failed to load</h2><p style="color:#71717a;font-size:14px">The offline database did not load. Reinstall the app or clear the app cache, then try again.</p></div>';
+      document.getElementById('root').innerHTML = '<div style="padding:40px;text-align:center;color:#e5e7eb;background:#090b11;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;font-family:sans-serif"><h2 style="font-size:22px;font-weight:700">Game data failed to load</h2><p style="color:#71717a;font-size:14px">The offline database did not load. Close the app and open it again, or update it. Uninstalling the app deletes your builds, matches and progress, so save a backup file first.</p><button id="save-backup" style="padding:10px 24px;border-radius:12px;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);color:#e5e7eb;font-size:14px">Save a Backup File</button></div>';
+      document.getElementById('save-backup').addEventListener('click', () => saveBackupFile(createBackupPayloadFromStorage()));
       window.__hideLaunchOverlay?.(true);
     } else {
     const root = ReactDOM.createRoot(document.getElementById("root"));
