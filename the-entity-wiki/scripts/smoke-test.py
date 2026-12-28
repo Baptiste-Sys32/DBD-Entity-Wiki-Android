@@ -21,7 +21,7 @@ WEB_ROOT = ROOT / os.environ.get("DBD_WEB_ROOT", "web")
 DATABASE_PATH = ROOT / "content" / "database.json"
 COSMETICS_PATH = ROOT / "content" / "cosmetics.json"
 CHROME_BIN = os.environ.get("CHROME_BIN", "google-chrome")
-DEBUG_PORT = 9223
+DEBUG_PORT = int(os.environ.get("DBD_DEBUG_PORT", "9223"))
 
 
 class StaticHandler(SimpleHTTPRequestHandler):

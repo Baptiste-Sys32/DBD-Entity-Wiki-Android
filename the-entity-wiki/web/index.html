@@ -1899,25 +1899,11 @@
     };
     const STORAGE_KEY_ACHIEVEMENTS = 'dbd_achievements_progress';
 
-    const RARITY_GLOWS = {
-      common: 'rgba(81,63,49,0.5)',
-      uncommon: 'rgba(27,140,34,0.45)',
-      rare: 'rgba(59,130,246,0.45)',
-      veryrare: 'rgba(113,58,132,0.5)',
-      ultrarare: 'rgba(207,12,70,0.55)',
-      visceral: 'rgba(207,12,70,0.55)',
-      event: 'rgba(255,215,0,0.45)',
-    };
     const rarLabel = (rarity) => {
       const r = (rarity || '').toLowerCase();
       if (r === 'veryrare') return 'Very rare';
       if (r === 'ultrarare') return 'Ultra rare';
       return r.charAt(0).toUpperCase() + r.slice(1);
-    };
-    const getRarityGlow = (rarity, enabled = true) => {
-      if (!enabled) return 'none';      const r = (rarity || '').toLowerCase();
-      const color = RARITY_GLOWS[r] || RARITY_GLOWS.common;
-      return `0 0 12px ${color}, 0 0 4px ${color}`;
     };
     const DEFAULT_SETTINGS = {
       settingsVersion: 2,
@@ -1927,7 +1913,6 @@
       fontSize: 'default',
       perkDescriptionMode: 'post95',
       showTemplates: true,
-      rarityGlows: true,
       hapticEnabled: true,
       ownedOnlyGlobal: false,
       progressionTabOrder: [...PROGRESSION_TABS],
@@ -2117,6 +2102,27 @@
       return lines.join('\n\n');
     };
     const uuid = () => (crypto?.randomUUID ? crypto.randomUUID() : `id-${Date.now().toString(36)}-${Math.random().toString(16).slice(2)}`);
+    // Open layers (dialogs, drawer, forms), newest last. Back closes the newest one before it leaves the page.
+    const backLayers = [];
+    const addBackLayer = (close) => {
+      const layer = { close };
+      backLayers.push(layer);
+      return () => {
+        const index = backLayers.indexOf(layer);
+        if (index !== -1) backLayers.splice(index, 1);
+      };
+    };
+    const closeTopBackLayer = () => {
+      const layer = backLayers[backLayers.length - 1];
+      if (!layer) return false;
+      layer.close();
+      return true;
+    };
+    const useBackLayer = (open, onClose) => {
+      const closeRef = useRef(onClose);
+      closeRef.current = onClose;
+      useEffect(() => (open ? addBackLayer(() => closeRef.current()) : undefined), [open]);
+    };
     const showAppDialog = (message, { title = null, confirmLabel = 'OK', cancelLabel = null, danger = false } = {}) => {
       return new Promise((resolve) => {
         if (typeof document === 'undefined') {
@@ -2171,7 +2177,9 @@
         makeButton(confirmLabel, 'confirm', danger ? 'ghostbtn danger' : 'ghostbtn solid');
         panel.appendChild(row);
         backdrop.appendChild(panel);
+        const removeBackLayer = addBackLayer(() => finish(!cancelLabel));
         const finish = (value) => {
+          removeBackLayer();
           backdrop.remove();
           document.removeEventListener('keydown', onKey, true);
           resolve(value);
@@ -2391,6 +2399,7 @@
       delete rest.navItems;
       delete rest.navItemsCustomized;
       delete rest.homeTiles;
+      delete rest.rarityGlows;
       // Version 1 saved 'legacy' for everyone, chosen or not. Move it to the current default once.
       const needsDefaultMigration = rest.settingsVersion !== DEFAULT_SETTINGS.settingsVersion;
       return {
@@ -3699,30 +3708,30 @@
       "Balanced Landing": ["Urban Evasion", "Lightweight", "Iron Will"],
       "Adrenaline": ["Hope", "Resilience", "We're Gonna Live Forever"],
       "Self-Care": ["Botany Knowledge", "Desperate Measures", "Built to Last"],
-      "Circle of Healing": ["Boon: Shadow Step", "Empathic Connection", "Botany Knowledge"],
+      "Boon: Circle of Healing": ["Boon: Shadow Step", "Empathic Connection", "Botany Knowledge"],
       "Solidarity": ["Empathy", "Desperate Measures", "We're Gonna Live Forever"],
       "Iron Will": ["Off the Record", "Calm Spirit", "Lightweight"],
       "Urban Evasion": ["Iron Will", "Calm Spirit", "Distortion"],
       "Distortion": ["Off the Record", "Iron Will", "Lightweight"],
       "Prove Thyself": ["Resilience", "Spine Chill", "Stake Out"],
       "Resilience": ["Prove Thyself", "This Is Not Happening", "Spine Chill"],
-      "Deja Vu": ["Prove Thyself", "Situational Awareness", "Fast Track"],
+      "Deja Vu": ["Prove Thyself", "Better Together", "Fast Track"],
       "Will To Live": ["Off the Record", "Unbreakable", "Dead Hard"],
       "Off the Record": ["Will To Live", "Dead Hard", "Iron Will"],
-      "Borrowed Time": ["We're Gonna Live Forever", "Guardian", "Desperate Measures"],
-      "A Place For Us": ["We'll Make It", "Empathy", "We're Gonna Live Forever"],
+      "Borrowed Time": ["We're Gonna Live Forever", "Babysitter", "Desperate Measures"],
+      "A Place For Us": ["We'll make it", "Empathy", "We're Gonna Live Forever"],
       "Five Moves Ahead": ["Windows of Opportunity", "Lithe", "Dance With Me"],
-      "Flow State": ["Botany Knowledge", "We'll Make It", "A Place For Us"],
+      "Flow State": ["Botany Knowledge", "We'll make it", "A Place For Us"],
       "Hex: Ruin": ["Hex: Undying", "Corrupt Intervention", "Surveillance"],
       "Pop Goes the Weasel": ["Brutal Strength", "Nowhere to Hide", "Call of Brine"],
       "Call of Brine": ["Overcharge", "Eruption", "Nowhere to Hide"],
-      "Scourge Hook: Pain Resonance": ["Dead Man's Switch", "Grim Embrace", "Corrupt Intervention"],
+      "Scourge Hook: Pain Resonance": ["Dead Man’s Switch", "Grim Embrace", "Corrupt Intervention"],
       "Keep Them Waiting": ["Brutal Strength", "Enduring", "Spirit Fury"],
       "Enduring": ["Spirit Fury", "Brutal Strength", "Fire Up"],
-      "Bamboozle": ["Fire Up", "Brutal Strength", "Crowd Control"],
+      "Bamboozle": ["Fire Up", "Brutal Strength", "Hex: Crowd Control"],
       "I'm All Ears": ["Lethal Pursuer", "Nowhere to Hide", "A Nurse's Calling"],
-      "Lethal Pursuer": ["Barbecue & Chilli", "Nowhere to Hide", "I'm All Ears"],
-      "Barbecue & Chilli": ["Lethal Pursuer", "Hex: Retribution", "I'm All Ears"],
+      "Lethal Pursuer": ["Barbecue & Chili", "Nowhere to Hide", "I'm All Ears"],
+      "Barbecue & Chili": ["Lethal Pursuer", "Hex: Retribution", "I'm All Ears"],
       "A Nurse's Calling": ["Sloppy Butcher", "Coulrophobia", "Distressing"],
       "Hex: No One Escapes Death": ["Hex: Blood Favor", "Remember Me", "Blood Warden"],
       "Remember Me": ["Blood Warden", "No Way Out", "Hex: No One Escapes Death"],
@@ -4102,6 +4111,7 @@
     );
     const ViewInfoButton = ({ tips, overline = '', title = 'Controls & Tips' }) => {
       const [open, setOpen] = useState(false);
+      useBackLayer(open, () => setOpen(false));
       return (
         <>
           <button onClick={() => setOpen(true)} className="p-2 border text-zinc-400 transition-all" style={{ borderColor: 'var(--stroke)', color: 'var(--muted)', minWidth: 44, minHeight: 44 }} title="Controls & Tips">
@@ -4249,7 +4259,7 @@
       <div className="mb-6 sm:mb-8 px-2 flex items-center justify-between">
         <div className="flex items-center gap-3">
           {onBack && (
-            <button onClick={onBack} className="mr-1 sm:mr-3 p-2.5 border transition-all" style={{ borderColor: 'var(--stroke)', color: 'var(--text)', minWidth: 44, minHeight: 44 }}>
+            <button type="button" onClick={onBack} aria-label="Back" className="mr-1 sm:mr-3 p-2.5 border transition-all" style={{ borderColor: 'var(--stroke)', color: 'var(--text)', minWidth: 44, minHeight: 44 }}>
               <Icons.ChevronLeft width={22} height={22} />
             </button>
           )}
@@ -4811,24 +4821,6 @@
         return null;
       };
 
-      const getRarityColor = (rarity) => {
-        switch ((rarity || '').toLowerCase()) {
-          case 'common': return '#513F31';
-          case 'uncommon': return '#1B8C22';
-          case 'rare': return '#3B82F6';
-          case 'veryrare': return '#713A84';
-          case 'ultrarare': return '#CF0C46';
-          case 'visceral': return '#CF0C46';
-          case 'event': return '#FFD700';
-          default: return '#71717a';
-        }
-      };
-
-      const getRarityGlow = (rarity) => {
-        const color = getRarityColor(rarity);
-        return `0 0 12px ${color}40, 0 0 4px ${color}60`;
-      };
-
       // Handle random: prefix in search
       useEffect(() => {
         if (searchTerm.toLowerCase().startsWith('random:')) {
@@ -4920,6 +4912,7 @@
         setImportPreview(null);
         setImportWarnings([]);
       };
+      useBackLayer(showImportModal, cancelImport);
       // ── Smart Search Engine ──
       // Rarity aliases: maps common DBD slang to internal rarity values
       const RARITY_ALIASES = {
@@ -6562,6 +6555,8 @@
       const [filters, setFilters] = useState({ role: 'All', character: 'All', tag: 'All', search: '', include: '', exclude: '' });
       const [editing, setEditing] = useState(null);
       const [showForm, setShowForm] = useState(false);
+      const closeForm = () => { setShowForm(false); setEditing(null); };
+      useBackLayer(showForm, closeForm);
       useEffect(() => {
         if (seed) {
           const seedPerks = seed.perks || [];
@@ -6615,8 +6610,7 @@
           return next;
         });
         setRoleContext && setRoleContext(payload.role);
-        setShowForm(false);
-        setEditing(null);
+        closeForm();
       };
       const duplicateBuild = (build) => {
         const now = new Date().toISOString();
@@ -6720,7 +6714,7 @@
                 <BuildForm
                   draft={editing || undefined}
                   onSave={upsertBuild}
-                  onCancel={() => { setShowForm(false); setEditing(null); }}
+                  onCancel={closeForm}
                   perks={perks}
                   killers={killers}
                   survivors={survivors}
@@ -10660,12 +10654,6 @@
                   description="Keep the premade starter builds visible alongside your own saved builds."
                 />
                 <SettingsToggleRow
-                  checked={settings.rarityGlows !== false}
-                  onChange={(value) => updateSetting('rarityGlows', value)}
-                  label="Rarity glow effects on cards"
-                  description="Adds rarity-colored glow styling to perks, addons, items, and offerings."
-                />
-                <SettingsToggleRow
                   checked={settings.hapticEnabled !== false}
                   onChange={(value) => updateSetting('hapticEnabled', value)}
                   label="Haptic feedback"
@@ -11372,7 +11360,7 @@
         </button>
       );
     };
-    const PerkDetailView = ({ perk, settings = {}, noteValue = '', onNoteChange, isFavorite = false, onToggleFavorite, isInCompare = false, onCompare, onOpenOwner, onBack }) => {
+    const PerkDetailView = ({ perk, settings = {}, noteValue = '', onNoteChange, isFavorite = false, onToggleFavorite, isInCompare = false, onCompare, onOpenOwner, onOpenList, onBack }) => {
       if (!perk) {
         return (
           <div className="flex flex-col h-full pt-12 pb-32 px-6 overflow-y-auto custom-scrollbar">
@@ -11388,7 +11376,7 @@
           <Header title="Perk" subtitle={`${perk.type || ''} Perk`} onBack={onBack} />
           <div className="max-w-3xl mx-auto w-full pb-8">
             <p className="cx-crumbs" style={{ marginTop: 12 }}>
-              <button type="button" className="cx-alink" style={{ textDecoration: 'none' }} onClick={onBack}>Perks</button>
+              <button type="button" className="cx-alink" style={{ textDecoration: 'none' }} onClick={onOpenList}>Perks</button>
               <span className="cx-sep">›</span><b>{perk.name}</b>
             </p>
             <h1 className="cx-title">{perk.name}</h1>
@@ -11432,7 +11420,7 @@
         </div>
       );
     };
-    const MapDetailView = ({ map, noteValue = '', onNoteChange, onBack }) => {
+    const MapDetailView = ({ map, noteValue = '', onNoteChange, onOpenList, onBack }) => {
       const [currentIndex, setCurrentIndex] = useState(0);
       const [layoutBroken, setLayoutBroken] = useState(false);
       useEffect(() => {
@@ -11458,7 +11446,7 @@
           <Header title="Map" subtitle={map.realm || 'Realm'} onBack={onBack} />
           <div className="max-w-3xl mx-auto w-full pb-8">
             <p className="cx-crumbs" style={{ marginTop: 12 }}>
-              <button type="button" className="cx-alink" style={{ textDecoration: 'none' }} onClick={onBack}>Realms</button>
+              <button type="button" className="cx-alink" style={{ textDecoration: 'none' }} onClick={onOpenList}>Realms</button>
               <span className="cx-sep">›</span><b>{map.name}</b>
             </p>
             <h1 className="cx-title">{map.name}{map.realm ? (<small>{map.realm}</small>) : null}</h1>
@@ -11536,7 +11524,7 @@
         </div>
       );
     };
-    const CharacterProfileModal = ({ character, onClose, allPerks = [], allAddons = [], onPerkTap, theme, settings = {}, noteValue = '', onNoteChange, cosmeticsByBaseId = {}, onRegisterSections = null, registerScrollTo = null, bare = false, initialSection = '' }) => {
+    const CharacterProfileModal = ({ character, onClose, onOpenList = null, allPerks = [], allAddons = [], onPerkTap, theme, settings = {}, noteValue = '', onNoteChange, cosmeticsByBaseId = {}, onRegisterSections = null, registerScrollTo = null, bare = false, initialSection = '' }) => {
       const isKiller = character ? (character.type === 'Killer' || character.power) : false;
       const accentColor = isKiller ? '#ef4444' : '#38bdf8';
       const stats = isKiller ? KILLER_STATS[character?.name] : null;
@@ -11700,7 +11688,7 @@
                   {bare ? (<Icons.ChevronLeft width={20} height={20} className="text-white" />) : (<Icons.X width={20} height={20} className="text-white" />)}
                 </button>
                 <p className="cx-crumbs">
-                  <button type="button" className="cx-alink" style={{ textDecoration: 'none' }} onClick={onClose}>{isKiller ? 'Killers' : 'Survivors'}</button>
+                  <button type="button" className="cx-alink" style={{ textDecoration: 'none' }} onClick={() => (onOpenList || onClose)(isKiller ? 'killers' : 'survivors')}>{isKiller ? 'Killers' : 'Survivors'}</button>
                   <span className="cx-sep">›</span><b>{character.name}</b>
                 </p>
                 <h1 className="cx-title">{character.name}</h1>
@@ -11973,6 +11961,12 @@
         </div>
       );
     };
+    // Article pages are one view each, so the item they show is part of what makes a page.
+    const PAGE_ID_FIELDS = { profile: 'characterId', perk: 'perkId', map: 'mapId' };
+    const getPageKey = (view, context) => {
+      const field = PAGE_ID_FIELDS[view];
+      return field ? `${view}:${context?.[field] || ''}` : view;
+    };
     const App = () => {
       const { killers = [], survivors = [], perks = [], maps = [], realms = [], items = [], offerings = [], addons = [] } = DATABASE;
       const isAndroidNative = useMemo(() => isNativeAndroidPlatform(), []);
@@ -12010,21 +12004,36 @@
         setViewRaw(view);
         ensureCosmeticsLoaded();
         const history = viewHistoryRef.current;
-        if (history.length === 0 || history[history.length - 1].view !== view) {
-          history.push({ view, context });
-          if (history.length > 50) history.splice(0, history.length - 50);
+        const top = history[history.length - 1];
+        if (top && getPageKey(top.view, top.context) === getPageKey(view, context)) {
+          top.context = context;
+          return;
         }
+        history.push({ view, context });
+        if (history.length > 50) history.splice(0, history.length - 50);
       };
+      // The on-screen arrows and the phone's Back button both come here.
       const goBack = () => {
+        if (closeTopBackLayer()) return;
         const history = viewHistoryRef.current;
         if (history.length > 1) {
           history.pop();
           const prev = history[history.length - 1];
           setViewContext(prev.context || {});
           setViewRaw(prev.view);
+        } else if (history[0].view !== 'home') {
+          history[0] = { view: 'home', context: {} };
+          setViewContext({});
+          setViewRaw('home');
         } else if (window.Capacitor?.Plugins?.App) {
           window.Capacitor.Plugins.App.exitApp();
         }
+      };
+      // Go to a parent page. If the user came from it, step back so it is not in the history twice.
+      const goToParent = (view) => {
+        const history = viewHistoryRef.current;
+        if (history.length > 1 && history[history.length - 2].view === view) goBack();
+        else setView(view);
       };
       const openCharacterPage = useCallback((character, extra = {}) => {
         if (!character || !character.id) return;
@@ -12057,6 +12066,7 @@
         }
       }, []);
       const closeDrawer = useCallback(() => setDrawerOpen(false), []);
+      useBackLayer(drawerOpen, closeDrawer);
       const [cosmeticsFullSetPackState, setCosmeticsFullSetPackState] = useState(() => defaultCosmeticsFullSetPackState());
       const [cosmeticsAssetRevision, setCosmeticsAssetRevision] = useState(() => getCosmeticsFullSetResolutionRevision());
       const refreshCosmeticsFullSetPack = useCallback(async (options = {}) => {
@@ -12127,14 +12137,6 @@
       const clearCompare = () => {
         setComparePerks([]);
       };
-      const closeTopOverlay = useCallback(() => {
-        if (drawerOpen) { setDrawerOpen(false); return true; }
-        return false;
-      }, [drawerOpen]);
-      const closeTopOverlayRef = useRef(closeTopOverlay);
-      useEffect(() => {
-        closeTopOverlayRef.current = closeTopOverlay;
-      }, [closeTopOverlay]);
       const [storageSaveError, setStorageSaveError] = useState(null);
       useEffect(() => {
         let timer;
@@ -12211,10 +12213,21 @@
         if (!['checking', 'pending', 'downloading', 'transferring', 'missing', 'unknown', 'unavailable', 'failed'].includes(cosmeticsFullSetPackState.status)) {
           return undefined;
         }
-        const interval = window.setInterval(() => {
-          refreshCosmeticsFullSetPack();
-        }, 2000);
-        return () => window.clearInterval(interval);
+        // Wait longer after each check. A pack that never arrives gets six checks in about two minutes;
+        // after that, reopening the app or tapping Refresh checks again.
+        const inProgress = ['pending', 'downloading', 'transferring'].includes(cosmeticsFullSetPackState.status);
+        let timer;
+        let checks = 0;
+        const scheduleCheck = () => {
+          if (!inProgress && checks >= 6) return;
+          timer = window.setTimeout(() => {
+            checks += 1;
+            refreshCosmeticsFullSetPack();
+            scheduleCheck();
+          }, Math.min(2000 * 2 ** checks, inProgress ? 10000 : 60000));
+        };
+        scheduleCheck();
+        return () => window.clearTimeout(timer);
       }, [isAndroidNative, cosmeticsFullSetPackState.isReady, cosmeticsFullSetPackState.status, refreshCosmeticsFullSetPack]);
       useEffect(() => {
         if (!launchContext.profileId) return;
@@ -12292,10 +12305,7 @@
         let listenerHandle;
         const setup = async () => {
           if (window.Capacitor?.Plugins?.App) {
-            listenerHandle = await window.Capacitor.Plugins.App.addListener('backButton', () => {
-              if (closeTopOverlayRef.current()) return;
-              goBack();
-            });
+            listenerHandle = await window.Capacitor.Plugins.App.addListener('backButton', () => goBack());
           }
         };
         setup();
@@ -12534,11 +12544,12 @@
             setView(navOrder[currentIndex + 1]);
             triggerHaptic('Light');
           } else if (diffX < 0 && currentIndex > 0) {
-            setView(navOrder[currentIndex - 1]);
+            goToParent(navOrder[currentIndex - 1]);
             triggerHaptic('Light');
           }
         }
       };
+      const pageKey = getPageKey(currentView, viewContext);
       const profileRouteCharacter = currentView === 'profile' ? allCharactersById.get(viewContext.characterId) : null;
       const profileRouteIsKiller = !!profileRouteCharacter && (profileRouteCharacter.type === 'Killer' || profileRouteCharacter.power);
       const renderContent = () => {
@@ -12547,7 +12558,7 @@
           case 'progression':
             return (
               <ProgressionView
-                onBack={() => setView('home')}
+                onBack={goBack}
                 onGoTo={setView}
                 killers={killers}
                 survivors={survivors}
@@ -12564,9 +12575,9 @@
               />
             );
           case 'worldle':
-            return <WorldleView onBack={() => setView('home')} killers={killers} perks={perks} worldleState={worldleState} setWorldleState={setWorldleState} isCompactLayout={device.width <= 640} onOpenCharacterProfile={openCharacterPage} onPerkTap={openPerkPage} />;
+            return <WorldleView onBack={goBack} killers={killers} perks={perks} worldleState={worldleState} setWorldleState={setWorldleState} isCompactLayout={device.width <= 640} onOpenCharacterProfile={openCharacterPage} onPerkTap={openPerkPage} />;
           case 'cosmetics':
-            return <CosmeticsView onBack={() => setView('home')} cosmeticsCatalog={cosmeticsCatalogForDisplay} onOpenCosmetic={openCosmeticProfile} fullSetPackState={cosmeticsFullSetPackState} fullSetCatalogCount={fullSetCatalogCount} onRefreshFullSetPack={refreshCosmeticsFullSetPack} cosmeticsAssetRevision={cosmeticsAssetRevision} />;
+            return <CosmeticsView onBack={goBack} cosmeticsCatalog={cosmeticsCatalogForDisplay} onOpenCosmetic={openCosmeticProfile} fullSetPackState={cosmeticsFullSetPackState} fullSetCatalogCount={fullSetCatalogCount} onRefreshFullSetPack={refreshCosmeticsFullSetPack} cosmeticsAssetRevision={cosmeticsAssetRevision} />;
           case 'buildLab':
           case 'builds':
             return (
@@ -12580,29 +12591,29 @@
                 addons={visibleAddons}
                 offerings={offerings}
                 templates={settings.showTemplates ? PREMADE_BUILDS : []}
-                onBack={() => setView('home')}
+                onBack={goBack}
                 seed={buildSeed}
                 clearSeed={() => setBuildSeed(null)}
                 setRoleContext={(role) => setMatchPrefs(p => ({ ...p, lastRole: role }))}
               />
             );
           case 'matches':
-            return <MatchLogView onBack={() => setView('home')} matches={matches} setMatches={setMatches} killers={killers} survivors={survivors} builds={builds} maps={maps} prefs={matchPrefs} setPrefs={setMatchPrefs} onBuildUsed={markBuildUsed} onOpenAnalytics={() => setView('progression', { tab: 'analytics' })} />;
-          case 'killers': return <ListView data={visibleKillers} type="Killers" activeFilter="All" setActiveFilter={() => { }} allPerks={perks} setView={setView} onPerkSelect={setPerkSearch} initialSearch={viewContext.search || ''} buildsByOwner={buildsByOwner} onCreateBuildSeed={setBuildSeed} onBack={() => setView('home')} onShowLore={(item) => openCharacterPage(item, { section: 'lore' })} onShowPower={(item) => openCharacterPage(item, { section: 'power' })} favoritePerks={settings.favoriteKillers || []} onToggleFavorite={(id) => toggleFavorite('Killer', id)} onViewProfile={openCharacterPage} settings={settings} roleCounts={{ killers: killers.length, survivors: survivors.length }} />;
-          case 'survivors': return <ListView data={visibleSurvivors} type="Survivors" activeFilter="All" setActiveFilter={() => { }} allPerks={perks} setView={setView} onPerkSelect={setPerkSearch} initialSearch={viewContext.search || ''} buildsByOwner={buildsByOwner} onCreateBuildSeed={setBuildSeed} onBack={() => setView('home')} onShowLore={(item) => openCharacterPage(item, { section: 'lore' })} favoritePerks={settings.favoriteSurvivors || []} onToggleFavorite={(id) => toggleFavorite('Survivor', id)} onViewProfile={openCharacterPage} settings={settings} roleCounts={{ killers: killers.length, survivors: survivors.length }} />;
-          case 'perks': return <ListView data={visiblePerks} type="Perks" filterOptions={['All', 'Survivor', 'Killer', 'Favorites', 'Exhaustion', 'Hex', 'Boon', 'Scourge', 'Obsession', 'Aura', 'Stealth', 'Gen', 'Healing']} activeFilter={perkFilter} setActiveFilter={setPerkFilter} initialSearch={perkSearch} onSearchChange={setPerkSearch} onBack={() => setView('home')} comparePerks={comparePerks} onPerkLongPress={togglePerkCompare} favoritePerks={settings.favoritePerks || []} onToggleFavorite={toggleFavoritePerk} onPerkTap={openPerkPage} settings={settings} />;
-          case 'roulette': return <ChaosShuffleView onBack={() => setView('home')} perks={visiblePerks} killers={visibleKillers} survivors={visibleSurvivors} items={items} addons={visibleAddons} offerings={offerings} settings={settings} ownedOnlyGlobal={settings.ownedOnlyGlobal === true} />;
-          case 'realms': return <RealmsView onBack={() => setView('home')} maps={maps} realms={realms} onViewLayout={(map) => setView('map', { mapId: map.id })} initialSearch={viewContext.search || ''} />;
-          case 'glossary': return <GlossaryView onBack={() => setView('home')} />;
-          case 'prestige': return <PrestigeCalculatorView onBack={() => setView('home')} />;
-          case 'gameIcons': return <GameIconsView onBack={() => setView('home')} theme={theme} initialExpandedId={viewContext.expandedIconId || ''} onOpenIcon={(icon) => setView('gameIcons', { expandedIconId: icon.id })} />;
-          case 'items': return <ItemsView onBack={() => setView('home')} items={items} addons={visibleAddons} killers={visibleKillers} settings={settings} initialSearch={viewContext.search || ''} initialMode={viewContext.mode || 'survivor'} initialTargetId={viewContext.targetId || ''} initialTargetType={viewContext.targetType || ''} favoriteItems={settings.favoriteItems || []} favoriteAddons={settings.favoriteAddons || []} onToggleFavoriteItem={(id) => toggleFavorite('Item', id)} onToggleFavoriteAddon={(id) => toggleFavorite('Addon', id)} />;
-          case 'offerings': return <OfferingsView onBack={() => setView('home')} offerings={offerings} initialSearch={viewContext.search || ''} initialTargetId={viewContext.targetId || ''} favoriteOfferings={settings.favoriteOfferings || []} onToggleFavoriteOffering={(id) => toggleFavorite('Offering', id)} />;
+            return <MatchLogView onBack={goBack} matches={matches} setMatches={setMatches} killers={killers} survivors={survivors} builds={builds} maps={maps} prefs={matchPrefs} setPrefs={setMatchPrefs} onBuildUsed={markBuildUsed} onOpenAnalytics={() => setView('progression', { tab: 'analytics' })} />;
+          case 'killers': return <ListView data={visibleKillers} type="Killers" activeFilter="All" setActiveFilter={() => { }} allPerks={perks} setView={setView} onPerkSelect={setPerkSearch} initialSearch={viewContext.search || ''} buildsByOwner={buildsByOwner} onCreateBuildSeed={setBuildSeed} onBack={goBack} onShowLore={(item) => openCharacterPage(item, { section: 'lore' })} onShowPower={(item) => openCharacterPage(item, { section: 'power' })} favoritePerks={settings.favoriteKillers || []} onToggleFavorite={(id) => toggleFavorite('Killer', id)} onViewProfile={openCharacterPage} settings={settings} roleCounts={{ killers: killers.length, survivors: survivors.length }} />;
+          case 'survivors': return <ListView data={visibleSurvivors} type="Survivors" activeFilter="All" setActiveFilter={() => { }} allPerks={perks} setView={setView} onPerkSelect={setPerkSearch} initialSearch={viewContext.search || ''} buildsByOwner={buildsByOwner} onCreateBuildSeed={setBuildSeed} onBack={goBack} onShowLore={(item) => openCharacterPage(item, { section: 'lore' })} favoritePerks={settings.favoriteSurvivors || []} onToggleFavorite={(id) => toggleFavorite('Survivor', id)} onViewProfile={openCharacterPage} settings={settings} roleCounts={{ killers: killers.length, survivors: survivors.length }} />;
+          case 'perks': return <ListView data={visiblePerks} type="Perks" filterOptions={['All', 'Survivor', 'Killer', 'Favorites', 'Exhaustion', 'Hex', 'Boon', 'Scourge', 'Obsession', 'Aura', 'Stealth', 'Gen', 'Healing']} activeFilter={perkFilter} setActiveFilter={setPerkFilter} initialSearch={perkSearch} onSearchChange={setPerkSearch} onBack={goBack} comparePerks={comparePerks} onPerkLongPress={togglePerkCompare} favoritePerks={settings.favoritePerks || []} onToggleFavorite={toggleFavoritePerk} onPerkTap={openPerkPage} settings={settings} />;
+          case 'roulette': return <ChaosShuffleView onBack={goBack} perks={visiblePerks} killers={visibleKillers} survivors={visibleSurvivors} items={items} addons={visibleAddons} offerings={offerings} settings={settings} ownedOnlyGlobal={settings.ownedOnlyGlobal === true} />;
+          case 'realms': return <RealmsView onBack={goBack} maps={maps} realms={realms} onViewLayout={(map) => setView('map', { mapId: map.id })} initialSearch={viewContext.search || ''} />;
+          case 'glossary': return <GlossaryView onBack={goBack} />;
+          case 'prestige': return <PrestigeCalculatorView onBack={goBack} />;
+          case 'gameIcons': return <GameIconsView onBack={goBack} theme={theme} initialExpandedId={viewContext.expandedIconId || ''} onOpenIcon={(icon) => setView('gameIcons', { expandedIconId: icon.id })} />;
+          case 'items': return <ItemsView onBack={goBack} items={items} addons={visibleAddons} killers={visibleKillers} settings={settings} initialSearch={viewContext.search || ''} initialMode={viewContext.mode || 'survivor'} initialTargetId={viewContext.targetId || ''} initialTargetType={viewContext.targetType || ''} favoriteItems={settings.favoriteItems || []} favoriteAddons={settings.favoriteAddons || []} onToggleFavoriteItem={(id) => toggleFavorite('Item', id)} onToggleFavoriteAddon={(id) => toggleFavorite('Addon', id)} />;
+          case 'offerings': return <OfferingsView onBack={goBack} offerings={offerings} initialSearch={viewContext.search || ''} initialTargetId={viewContext.targetId || ''} favoriteOfferings={settings.favoriteOfferings || []} onToggleFavoriteOffering={(id) => toggleFavorite('Offering', id)} />;
           case 'communityContent':
           case 'quotes':
-            return <CommunityContentView onBack={() => setView('home')} communityContent={communityContent} />;
-          case 'timeline': return <TimelineView onBack={() => setView('home')} setView={setView} killers={killers} survivors={survivors} theme={theme} />;
-          case 'settings': return <SettingsView onBack={() => setView('home')} settings={settings} setSettings={setSettings} backupSummary={appBackupSummary} onCopyBackup={copyAppBackup} onDownloadBackup={downloadAppBackup} onRestoreBackup={restoreAppBackup} damagedRecords={damagedRecords} onRemoveDamagedRecords={removeDamagedRecords} />;
+            return <CommunityContentView onBack={goBack} communityContent={communityContent} />;
+          case 'timeline': return <TimelineView onBack={goBack} setView={setView} killers={killers} survivors={survivors} theme={theme} />;
+          case 'settings': return <SettingsView onBack={goBack} settings={settings} setSettings={setSettings} backupSummary={appBackupSummary} onCopyBackup={copyAppBackup} onDownloadBackup={downloadAppBackup} onRestoreBackup={restoreAppBackup} damagedRecords={damagedRecords} onRemoveDamagedRecords={removeDamagedRecords} />;
           case 'profile': {
             const profileChar = allCharactersById.get(viewContext.characterId);
             if (!profileChar) {
@@ -12619,6 +12630,7 @@
               <CharacterProfileModal
                 character={{ ...profileChar, ...(viewContext.cosmeticFocusId ? { cosmeticFocusId: viewContext.cosmeticFocusId } : {}) }}
                 onClose={goBack}
+                onOpenList={goToParent}
                 allPerks={perks}
                 allAddons={addons}
                 onPerkTap={openPerkPage}
@@ -12650,6 +12662,7 @@
                   const owner = [...(killers || []), ...(survivors || [])].find(c => c.name === p.owner);
                   if (owner) openCharacterPage(owner);
                 }}
+                onOpenList={() => goToParent('perks')}
                 onBack={goBack}
               />
             );
@@ -12661,12 +12674,13 @@
                 map={detailMap}
                 noteValue={detailMap ? getEntityNote('map', detailMap.id) : ''}
                 onNoteChange={(value) => { if (detailMap) setEntityNote('map', detailMap.id, value); }}
+                onOpenList={() => goToParent('realms')}
                 onBack={goBack}
               />
             );
           }
           case 'compare': return <CompareView perks={comparePerks} settings={settings} onRemove={togglePerkCompare} onBack={goBack} />;
-          case 'favorites': return <FavoritesView onBack={() => setView('home')} settings={settings} killers={killers} survivors={survivors} perks={perks} items={items} addons={addons} offerings={offerings} toggleFavorite={toggleFavorite} setView={setView} onPerkTap={openPerkPage} />;
+          case 'favorites': return <FavoritesView onBack={goBack} settings={settings} killers={killers} survivors={survivors} perks={perks} items={items} addons={addons} offerings={offerings} toggleFavorite={toggleFavorite} setView={setView} onPerkTap={openPerkPage} />;
           default: return <HomeView setView={setView} data={{ killers: visibleKillers, survivors: visibleSurvivors, perks: visiblePerks }} theme={theme} builds={builds} maps={maps} challenges={progression?.challenges || []} setBuildSeed={setBuildSeed} perks={visiblePerks} items={items} addons={visibleAddons} offerings={offerings} cosmeticsCatalog={cosmeticsCatalogForDisplay} allCharacters={[...killers, ...survivors]} onOpenCharacterProfile={openCharacterPage} onPerkTap={openPerkPage} />;
         }
       };
@@ -12679,8 +12693,8 @@
           onTouchEnd={handleTouchEnd}
         >
           <div className="absolute inset-0 pointer-events-none" style={{ background: 'radial-gradient(140% 140% at 50% -20%, rgba(255,255,255,0.05), transparent 60%)' }}></div>
-          <main ref={mainRef} className="relative z-10 flex-1 overflow-hidden"><div key={currentView} className="view-transition h-full">{renderContent()}</div></main>
-          <ScrollToTopFAB mainRef={mainRef} currentView={currentView} />
+          <main ref={mainRef} className="relative z-10 flex-1 overflow-hidden"><div key={pageKey} className="view-transition h-full">{renderContent()}</div></main>
+          <ScrollToTopFAB mainRef={mainRef} currentView={pageKey} />
           {storageSaveError && (
             <div role="alert" className="fixed bottom-24 left-1/2 -translate-x-1/2 z-[70] max-w-sm px-4 py-3 rounded-xl bg-rose-950/90 border border-rose-500/40 text-rose-100 text-xs shadow-xl text-center">
               <span className="font-semibold">Storage warning:</span> device storage is full or blocked — recent changes ({storageSaveError}) may not persist. Free up space or disable private browsing.
