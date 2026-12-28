@@ -225,6 +225,7 @@ def main():
             "check": lambda state: (
                 state["smokeView"] == "perk" or (_ for _ in ()).throw(RuntimeError(f"perk-page: expected perk, found {state['smokeView']}")),
                 (perks[0]["name"] in state["text"]) or (_ for _ in ()).throw(RuntimeError("perk-page: perk name missing")),
+                (perks[0]["descriptionPost95"][:40] in state["text"]) or (_ for _ in ()).throw(RuntimeError("perk-page: current perk text is not the default")),
             ),
         },
         {
