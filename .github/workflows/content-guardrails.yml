@@ -68,5 +68,7 @@ jobs:
       - name: Smoke test (dist, headless Chrome)
         run: DBD_WEB_ROOT=dist python3 scripts/smoke-test.py
 
-      - name: Cross-repo parity vs site
-        run: node scripts/parity-check.js --peer ../dbd-site/the-entity-wiki --json review/parity-report.json
+      # The site goes first, so content the app has not ported yet is a warning.
+      # Stale bundles, missing images and unreadable files still fail.
+      - name: App integrity and pending data-port report
+        run: node scripts/parity-check.js --site-first --peer ../dbd-site/the-entity-wiki --json review/parity-report.json

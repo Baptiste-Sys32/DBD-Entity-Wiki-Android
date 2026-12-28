@@ -7,7 +7,8 @@
 //   node scripts/parity-check.js --peer <path-to-other-repo>/the-entity-wiki \
 //     [--json review/parity-report.json]
 //
-// Exit codes: 0 = parity (warnings allowed), 1 = content drift, 2 = usage/config error.
+// Exit codes: 0 = success, 1 = integrity failure or strict content drift, 2 = usage/config error.
+// --site-first reports pending content ports as warnings; integrity checks stay fatal.
 //
 // Design notes:
 // - content/meta.json + content/changelog.json are repo-specific by design
@@ -19,8 +20,9 @@
 const fs = require('fs');
 const path = require('path');
 const vm = require('vm');
+const crypto = require('crypto');
 
-const LOCAL_ROOT = path.resolve(__dirname, '..');
+let LOCAL_ROOT = path.resolve(__dirname, '..');
 
 // Timestamp / volatile keys ignored everywhere (rebuild churn, not content).
 const VOLATILE_KEYS = new Set(['generatedAt', 'fetchedAt', 'sourceDiscoveryGeneratedAt', 'lastChecked', 'checkedAt']);
@@ -65,13 +67,16 @@ function usageError(message) {
 function parseArgs(argv) {
   let peer = null;
   let jsonOut = null;
+  let siteFirst = false;
   for (let i = 0; i < argv.length; i++) {
-    if (argv[i] === '--peer') peer = argv[++i];
+    if (argv[i] === '--site-first') siteFirst = true;
+    else if (argv[i] === '--peer') peer = argv[++i];
     else if (argv[i] === '--json') jsonOut = argv[++i];
+    else if (argv[i] === '--local') LOCAL_ROOT = path.resolve(argv[++i]);
     else usageError(`unknown argument: ${argv[i]}`);
   }
   if (!peer) usageError('--peer <path> is required.');
-  return { peer: path.resolve(peer), jsonOut };
+  return { peer: path.resolve(peer), jsonOut, siteFirst };
 }
 
 function normalize(value) {
@@ -98,7 +103,7 @@ function loadJson(filePath) {
 
 function loadJsGlobal(filePath, globalName) {
   const code = fs.readFileSync(filePath, 'utf8');
-  const sandbox = {};
+  const sandbox = { module: { exports: {} } };
   vm.createContext(sandbox);
   if (globalName) {
     vm.runInContext(`${code}\nthis.__parity = ${globalName};`, sandbox, { filename: filePath });
@@ -111,50 +116,41 @@ function loadJsGlobal(filePath, globalName) {
 // database.json gets a targeted diff: roster counts + per-id description drift.
 function diffDatabase(local, peer) {
   const drifts = [];
-  for (const key of ['killers', 'survivors', 'perks', 'items', 'offerings', 'addons', 'maps', 'realms']) {
-    const a = Array.isArray(local[key]) ? local[key] : [];
-    const b = Array.isArray(peer[key]) ? peer[key] : [];
-    if (a.length !== b.length) {
-      drifts.push(`${key} count: local=${a.length} peer=${b.length}`);
-    }
+  for (const key of Object.keys(local)) {
+    if (stableStringify(local[key]) !== stableStringify(peer[key])) drifts.push(`${key}: complete records differ`);
   }
-  const byId = (arr) => {
-    const m = new Map();
-    for (const e of arr || []) m.set(e.id || e.name, e);
-    return m;
-  };
-  for (const key of ['perks', 'addons']) {
-    const a = byId(local[key]);
-    const b = byId(peer[key]);
-    const divergent = [];
-    for (const [id, ea] of a) {
-      const eb = b.get(id);
-      if (!eb) {
-        if (divergent.length < 20) divergent.push(`${ea.name || id} (missing on peer)`);
-        continue;
-      }
-      for (const field of ['description', 'descriptionPost95', 'name']) {
-        if (stableStringify(ea[field]) !== stableStringify(eb[field])) {
-          if (divergent.length < 20) divergent.push(`${ea.name || id} field ${field}`);
-          break;
-        }
-      }
-    }
-    for (const [id, eb] of b) {
-      if (!a.has(id) && divergent.length < 20) divergent.push(`${eb.name || id} (missing locally)`);
-    }
-    if (divergent.length) drifts.push(`${key} divergent (${divergent.length} shown max 20): ${divergent.join('; ')}`);
-  }
+  for (const key of Object.keys(peer)) if (!(key in local)) drifts.push(`${key}: missing locally`);
   return drifts;
 }
 
+const BUNDLE_SOURCES = {
+  'web/data.js': ['content/database.json'], 'web/lore.js': ['content/timeline.json'],
+  'web/cosmetics.js': ['content/cosmetics.json'], 'web/community-content.js': ['content/community-content.json'],
+  'web/meta.js': ['content/meta.json'], 'web/changelog.js': ['content/changelog.json'],
+  'web/glossary.js': ['content/glossary.json'], 'web/premade-builds.js': ['content/premade-builds.json'],
+  'web/achievements.js': ['content/achievements.json'],
+  'web/guides.js': ['content/killer-guides.json', 'content/killer-stats.json', 'content/power-mechanics.json']
+};
+function expectedBundle(root, rel) {
+  const sources = BUNDLE_SOURCES[rel];
+  if (!sources) return undefined;
+  const values = sources.map(file => loadJson(path.join(root, file)));
+  return values.length === 1 ? values[0] : { KILLER_GUIDES: values[0], KILLER_STATS: values[1], POWER_MECHANICS: values[2] };
+}
+function assetPaths(value, paths = new Set()) {
+  if (typeof value === 'string' && /^(?:\.\/)?(?:dbd_images|assets)\/[^?#]+\.(?:png|jpe?g|webp|svg|gif)$/i.test(value)) paths.add(value.replace(/^\.\//, ''));
+  else if (value && typeof value === 'object') for (const child of Object.values(value)) assetPaths(child, paths);
+  return paths;
+}
+
 function main() {
-  const { peer, jsonOut } = parseArgs(process.argv.slice(2));
+  const { peer, jsonOut, siteFirst } = parseArgs(process.argv.slice(2));
   if (!fs.existsSync(peer) || !fs.statSync(peer).isDirectory()) {
     usageError(`peer dir not found: ${peer}`);
   }
 
   const drifts = [];
+  const contentDrifts = [];
   const warnings = [];
   const compared = [];
 
@@ -173,9 +169,9 @@ function main() {
     }
     compared.push(rel);
     if (rel === 'content/database.json') {
-      for (const d of diffDatabase(loadJson(aPath), loadJson(bPath))) drifts.push(`${rel}: ${d}`);
+      for (const d of diffDatabase(loadJson(aPath), loadJson(bPath))) contentDrifts.push(`${rel}: ${d}`);
     } else if (stableStringify(loadJson(aPath)) !== stableStringify(loadJson(bPath))) {
-      drifts.push(`${rel}: semantic content differs.`);
+      contentDrifts.push(`${rel}: semantic content differs.`);
     }
   }
 
@@ -184,11 +180,12 @@ function main() {
     const aPath = path.join(LOCAL_ROOT, rel);
     const bPath = path.join(peer, rel);
     if (fs.existsSync(aPath) && fs.existsSync(bPath)) {
-      compared.push(`${rel} (gameVersion only)`);
+      compared.push(`${rel} (shared game metadata)`);
       const a = loadJson(aPath);
       const b = loadJson(bPath);
+      if (a.lastSynced !== b.lastSynced) contentDrifts.push(`${rel}: lastSynced differs.`);
       if ((a.gameVersion || '').trim() !== (b.gameVersion || '').trim()) {
-        drifts.push(`${rel}: gameVersion differs (local=${a.gameVersion} peer=${b.gameVersion}).`);
+        contentDrifts.push(`${rel}: gameVersion differs (local=${a.gameVersion} peer=${b.gameVersion}).`);
       }
     } else {
       warnings.push(`${rel}: not present on both sides yet (repo-specific versions), skipped.`);
@@ -224,12 +221,36 @@ function main() {
       drifts.push(`${rel}: failed to parse on peer (${e.message}).`);
       continue;
     }
-    if (stableStringify(aVal) !== stableStringify(bVal)) {
-      drifts.push(`${rel}: bundle payload differs semantically.`);
+    for (const [root, value, label] of [[LOCAL_ROOT, aVal, 'local'], [peer, bVal, 'peer']]) {
+      const expected = expectedBundle(root, rel);
+      if (expected !== undefined && stableStringify(value) !== stableStringify(expected)) drifts.push(`${rel}: ${label} bundle is stale against its canonical JSON`);
+    }
+    if (!['web/meta.js', 'web/changelog.js'].includes(rel) && stableStringify(aVal) !== stableStringify(bVal)) {
+      contentDrifts.push(`${rel}: bundle payload differs semantically.`);
     }
   }
 
-  const report = { compared, drifts, warnings };
+  const assetsByRoot = [LOCAL_ROOT, peer].map(root => {
+    const assets = new Set();
+    for (const rel of CONTENT_FILES) {
+      const file = path.join(root, rel);
+      if (fs.existsSync(file)) assetPaths(loadJson(file), assets);
+    }
+    for (const asset of assets) {
+      if (!fs.existsSync(path.join(root, 'web', asset))) drifts.push(`asset missing ${root === LOCAL_ROOT ? 'locally' : 'on peer'}: ${asset}`);
+    }
+    return assets;
+  });
+  const assets = new Set([...assetsByRoot[0], ...assetsByRoot[1]]);
+  for (const asset of assets) {
+    const files = [LOCAL_ROOT, peer].map(root => path.join(root, 'web', asset));
+    if (assetsByRoot.some(paths => !paths.has(asset))) { contentDrifts.push(`asset reference differs: ${asset}`); continue; }
+    if (files.some(file => !fs.existsSync(file))) continue;
+    const hashes = files.map(file => crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex'));
+    if (hashes[0] !== hashes[1]) contentDrifts.push(`asset differs: ${asset}`);
+  }
+  compared.push(`${assets.size} referenced asset hashes`);
+  const report = { compared, drifts: [...drifts, ...contentDrifts], errors: drifts, contentDrifts, warnings, siteFirst };
   if (jsonOut) {
     const outPath = path.resolve(LOCAL_ROOT, jsonOut);
     fs.mkdirSync(path.dirname(outPath), { recursive: true });
@@ -239,13 +260,22 @@ function main() {
 
   for (const w of warnings) console.log(`parity-check warning: ${w}`);
   console.log(`parity-check: compared ${compared.length} files.`);
-  if (drifts.length) {
+  if (siteFirst && contentDrifts.length) {
+    console.log(`::warning::Site/app content differs (${contentDrifts.length} checks); data port pending. See parity report.`);
+    for (const drift of contentDrifts) console.log(`Pending port: ${drift}`);
+  }
+  if (shouldFail(drifts, contentDrifts, siteFirst)) {
+    drifts.push(...(siteFirst ? [] : contentDrifts));
     console.error(`parity-check: DRIFT (${drifts.length}):`);
     for (const d of drifts.slice(0, 20)) console.error(`  - ${d}`);
     if (drifts.length > 20) console.error(`  ... and ${drifts.length - 20} more.`);
     process.exit(1);
   }
-  console.log('parity-check: parity OK.');
+  console.log(siteFirst && contentDrifts.length ? 'parity-check: integrity OK; content port pending.' : 'parity-check: parity OK.');
 }
 
-main();
+function shouldFail(errors, contentDrifts, siteFirst) {
+  return errors.length > 0 || (!siteFirst && contentDrifts.length > 0);
+}
+module.exports = { shouldFail };
+if (require.main === module) main();
