@@ -28,6 +28,7 @@ const install=()=>console.log(execSync('java -jar /tmp/apps/bt.jar install-apks 
  // Upgrade from 5.35.0
  console.log(execSync('adb install /tmp/apps/old.apk',{encoding:'utf8'}));
  await launch();
+ if(process.env.MODE==='oldapp'){await link('view=profile&characterId='+A.id);check(await profile()===A.id,'5.35.0 opens '+A.name);await link('view=profile&characterId='+B.id);check(await profile()===B.id,'5.35.0 opens '+B.name);await sleep(5000);check(front(),'5.35.0 still open');process.exit(fails?1:0)}
  await ev(`localStorage.setItem('dbd_builds_v1',JSON.stringify([{id:'b1',name:'My build',role:'Survivor',perks:[],tags:[]}]));localStorage.setItem('dbd_matches_v1',JSON.stringify([{id:'m1',role:'Survivor',result:'Escaped'}]));1`);
  await ev(`setTimeout(()=>location.reload(),50);1`);await sleep(6000);await connect();await sleep(2000);
  check(JSON.parse(await ev(`localStorage.getItem('dbd_builds_v1')`)).length===1,'5.35.0 holds one build and one match');
