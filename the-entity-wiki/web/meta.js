@@ -1,7 +1,7 @@
 var META = {
   "appVersion": "5.35.0",
-  "gameVersion": "10.3.0",
-  "lastSynced": "November 25, 2026",
+  "gameVersion": "10.3.2",
+  "lastSynced": "December 13, 2026",
   "contact": {
     "email": "hexplosions.happen@gmail.com",
     "discord": "hexplosions_happen"

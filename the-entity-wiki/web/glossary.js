@@ -791,7 +791,7 @@ var GLOSSARY = [
       },
       {
         "term": "Divine Light",
-        "def": "The Judgment's aimed beam (Will of the Gods): longer control means shorter cast delay and longer duration, 6s cooldown; near-misses reveal Survivors with Killer Instinct."
+        "def": "The Judgment's aimed beam (Will of the Gods): longer control means shorter cast delay and longer duration, 8s cooldown; near-misses reveal Survivors with Killer Instinct."
       },
       {
         "term": "Will of the Gods",

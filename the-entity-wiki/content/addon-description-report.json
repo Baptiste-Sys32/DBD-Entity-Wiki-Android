@@ -1,8 +1,8 @@
 {
   "totalAddons": 966,
   "counts": {
-    "updated": 0,
-    "unchanged": 966,
+    "updated": 1,
+    "unchanged": 965,
     "unresolved": 0
   },
   "entries": [
@@ -6730,7 +6730,7 @@
       "id": "addon-addon-k45-15",
       "internalId": "Addon_K45_15",
       "name": "Duct Tape",
-      "status": "unchanged",
+      "status": "updated",
       "sourceUrl": "https://dbd.tricky.lol/api/addons#Addon_K45_15"
     },
     {

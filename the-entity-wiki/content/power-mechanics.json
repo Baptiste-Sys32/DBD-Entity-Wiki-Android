@@ -143,9 +143,9 @@
     "powerName": "Will of the Gods",
     "mechanics": [
       "Hold the Power button to control a column of Divine Light, then cast it forward to damage and inflict Heresy",
-      "The longer Divine Light is controlled, the shorter the cast delay and the longer the cast duration; near-misses reveal Killer Instinct; steering curves over 0.8s while Zealous and 0.3s when not Zealous",
+      "The longer Divine Light is controlled, the shorter the cast delay and the longer the cast duration; near-misses reveal Killer Instinct; cast column control is retained for 0.6s while Zealous",
       "Heretics (survivors with Heresy) suffer special skill checks while repairing and can be sent to the Exile from the Dying State; liberated Exiles respawn at least 32m away with 1s of Divine Light immunity",
-      "Exiling a Heretic triggers Zealous for 60 seconds, increasing Divine Light's size, cast duration, and control window",
+      "Exiling a Heretic triggers Zealous for 30 seconds, increasing Divine Light's size, cast duration, and control window",
       "Survivors repent at Shrines of Judgment to remove Heresy or rescue the Exiled, and taunting The Judgment inflicts Heresy"
     ]
   },
@@ -155,7 +155,7 @@
       "Punishment of the Damned reaches 16 meters.",
       "Rites of Judgment has 8 charges and recharges 0.5 charges per second.",
       "Entering Rites takes 0.8 seconds; cancelling takes 1.2 seconds.",
-      "Punishment starts after 0.25 seconds; segments appear 0.001 seconds apart and last 0.3 seconds."
+      "Punishment starts after 0.25 seconds; segments appear 0.015 seconds apart and last 0.3 seconds."
     ]
   },
   "4f19458e-d265-4eec-9346-07640367d337": {
@@ -163,19 +163,20 @@
     "mechanics": [
       "Hidey-Ho recharges in 10 seconds.",
       "Slice and Dice can dash for up to 2 seconds.",
-      "Scampering through a vault takes 0.8 seconds."
+      "Scampering through a vault or under a pallet during Slice and Dice takes 0.8 seconds."
     ]
   },
   "the_terrifier_950": {
     "powerName": "Bag of Toys",
     "mechanics": [
-      "Hold the Secondary Power button to open the Bag of Toys and choose 1 of 2 random Toys, starting a 10 second cooldown",
+      "Hold the Secondary Power button to open the Bag of Toys and choose 1 of 2 random Toys, starting an 8 second cooldown",
       "The 5 single-use Toys (Acid Bottle, Flamethrower, Handgun, Flail, Bike Horn) damage healthy Survivors and inflict Torture on injured Survivors for 40 seconds",
       "A Tortured Survivor struck by a different Toy is downed, while the same Toy only resets the timer",
-      "Each Torture inflicted grants that Toy 1 Deadliness up to 3; max-Deadliness Toys injure and Torture healthy Survivors and down injured ones",
+      "Endurance blocks Toy damage but no longer prevents Torture, and the most recently applied Torture effect still afflicts the Survivor",
+      "Each Torture inflicted grants that Toy 1 Deadliness up to 3, and reaching the limit raises every other Toy limit by 1 to a maximum of 5; max-Deadliness Toys injure and Torture healthy Survivors and down injured ones",
       "Taunting a Terrified Survivor within 6 metres, or hooking one, grants every Toy 1 Deadliness and removes Terrified",
       "Downing a second-stage Survivor with a max-Deadliness Toy opens a 15 second kill window",
-      "The Bike Horn detects Survivors and inflicts Oblivious, the Handgun fires a 120 metre hitscan shot, and the Flail strikes over short obstacles"
+      "The Bike Horn detects Survivors and inflicts Oblivious, the Handgun fires a 120 metre hitscan shot, and the Flail can hit multiple Survivors over short obstacles without obstructions ending the swing"
     ]
   }
 }

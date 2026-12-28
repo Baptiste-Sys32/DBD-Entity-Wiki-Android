@@ -1,11 +1,15 @@
 var CHANGELOG = [
   {
     "version": "5.35.0",
-    "date": "November 25, 2026",
+    "date": "December 28, 2026",
     "changes": [
       "UPDATE : Synced Dead by Daylight 10.3.0 Terrifier chapter: new Killer The Terrifier, new Survivor Sienna Shaw, new map Hartshorne Mall in new realm The Subdivisions, 6 new perks, Bag of Toys power with 20 addons",
       "UPDATE : Applied 10.3.0 perk reworks: Dark Sense token system, Calm Spirit, Dark Arrogance, Scourge Hook: Monstrous Shrine, Ravenous, Slippery Meat and Whispers",
-      "NOTE : Hartshorne Mall ships without overhead layouts; no layout source covers the new map yet"
+      "NOTE : Hartshorne Mall ships without overhead layouts; no layout source covers the new map yet",
+      "UPDATE : Synced Dead by Daylight 10.3.1 and 10.3.2 bug fixes: Best Gift Ever Flashlight effect now triggers on pallet-stuns only, Terrifier Bag of Toys cooldown is 8 seconds, Deadliness limit maximum is 5, Flail can hit multiple Survivors, Endurance no longer prevents Torture, Duct Tape cooldown reduction is 3 seconds",
+      "UPDATE : Applied Live Balance backend tuning (10.3.2a): Judgment Zealous lasts 30 seconds and Divine Light cooldown is 8 seconds, Legion Feral Frenzy speed 5.6 m/s with 13 second recharge, Mastermind Virulent Bound speed 15 m/s with 0.75 second infection cooldown reduction, Wraith terror radius 24m with 1.1 second uncloak burst, Skull Merchant drone rotation 120, Disabled duration 20 seconds, Hindered 3 seconds, hack maximum 10 seconds, Disabled drone recall removed",
+      "UPDATE : Added Scooby-Doo collection cosmetics (5 outfits and 15 pieces with local images) plus character swaps for Thing from the Stars and Grave Robber",
+      "NOTE : Bone Chill event is live until January 5, 2027 and Chaos Shuffle returns January 12-19, 2027"
     ]
   },
   {
