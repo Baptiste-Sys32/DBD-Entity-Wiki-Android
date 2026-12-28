@@ -40,8 +40,8 @@
     "android:prepare-release-assets": "node scripts/prepare-android-release-assets.js",
     "android:copy": "npm run build:web && npx cap copy android",
     "android:open": "npx cap open android",
-    "android:build": "npm run sync && npm run android:prepare-release-assets && cd android && JAVA_HOME=${JAVA_HOME:-/opt/android-studio/jbr} ./gradlew assembleRelease",
-    "android:bundle:play": "npm run build:data && npm run sync && npm run android:prepare-release-assets && cd android && JAVA_HOME=${JAVA_HOME:-/opt/android-studio/jbr} ./gradlew clean bundleRelease --rerun-tasks"
+    "android:build": "npm run build:web && npm run sync && npm run android:prepare-release-assets && cd android && JAVA_HOME=${JAVA_HOME:-/opt/android-studio/jbr} ./gradlew assembleRelease",
+    "android:bundle:play": "npm run build:data && npm run build:web && npm run sync && npm run android:prepare-release-assets && cd android && JAVA_HOME=${JAVA_HOME:-/opt/android-studio/jbr} ./gradlew clean bundleRelease --rerun-tasks"
   },
   "keywords": [],
   "author": "",
@@ -56,6 +56,7 @@
   },
   "devDependencies": {
     "esbuild": "^0.28.2",
+    "sharp": "0.35.6",
     "tailwindcss": "^3.4.17"
   }
 }

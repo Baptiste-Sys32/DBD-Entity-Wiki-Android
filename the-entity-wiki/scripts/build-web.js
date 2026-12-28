@@ -3,7 +3,9 @@
 //   runtime against the global React UMD build). Drops the Babel runtime.
 // - Replaces the Tailwind Play CDN runtime with static CSS from tailwindcss v3
 //   CLI (content-scanned from the source index.html). Drops the CDN runtime.
-// - Copies the rest of web/ verbatim (data bundles, images, assets, React UMD).
+// - Copies the rest of web/ (data bundles, images, assets, React UMD), without
+//   the download scripts in web/scripts/ and images that nothing refers to.
+// - Re-encodes the copied images as WebP. See optimize-images.js.
 // Usage: node scripts/build-web.js [--check]
 // --check verifies dist/ is up to date (byte-compare), exit 1 if stale.
 const fs = require('fs');
@@ -11,11 +13,13 @@ const path = require('path');
 const crypto = require('crypto');
 const { execFileSync } = require('child_process');
 const esbuild = require('esbuild');
+const { IMAGE_EXT, createReferenceCheck, optimizeImages } = require('./optimize-images');
 
 const ROOT = path.join(__dirname, '..');
 const SRC = path.join(ROOT, 'web', 'index.html');
 const DIST = path.join(ROOT, 'dist');
 const DIST_INDEX = path.join(DIST, 'index.html');
+const IMAGE_CACHE = path.join(ROOT, 'node_modules', '.cache', 'dbd-images');
 
 function buildIndexHtml() {
   const src = fs.readFileSync(SRC, 'utf8');
@@ -77,18 +81,18 @@ function buildTailwindCss(sourceHtml) {
   return fs.readFileSync(outCss, 'utf8');
 }
 
-function copyTree(srcDir, dstDir, skipFiles) {
+function copyTree(srcDir, dstDir, shouldSkip) {
   fs.mkdirSync(dstDir, { recursive: true });
   for (const entry of fs.readdirSync(srcDir, { withFileTypes: true })) {
     const s = path.join(srcDir, entry.name);
     const d = path.join(dstDir, entry.name);
-    if (skipFiles.has(path.relative(ROOT, s))) continue;
-    if (entry.isDirectory()) copyTree(s, d, skipFiles);
+    if (shouldSkip(s)) continue;
+    if (entry.isDirectory()) copyTree(s, d, shouldSkip);
     else fs.copyFileSync(s, d);
   }
 }
 
-function main() {
+async function main() {
   const check = process.argv.includes('--check');
   const html = buildIndexHtml();
   if (check) {
@@ -100,12 +104,26 @@ function main() {
     console.log('build-web: dist/ is up to date.');
     return;
   }
-  const skip = new Set(['web/index.html', 'web/vendor/babel.min.js', 'web/vendor/tailwindcss.min.js']);
+  const skip = new Set(['web/index.html', 'web/vendor/babel.min.js', 'web/vendor/tailwindcss.min.js', 'web/scripts']);
+  const isReferenced = createReferenceCheck(path.join(ROOT, 'web'));
+  let unused = 0;
+  const shouldSkip = (file) => {
+    if (skip.has(path.relative(ROOT, file))) return true;
+    if (!IMAGE_EXT.test(file) || isReferenced(file)) return false;
+    unused += 1;
+    return true;
+  };
   if (fs.existsSync(DIST)) fs.rmSync(DIST, { recursive: true });
-  copyTree(path.join(ROOT, 'web'), DIST, skip);
+  copyTree(path.join(ROOT, 'web'), DIST, shouldSkip);
   fs.writeFileSync(DIST_INDEX, html);
+  const images = await optimizeImages(DIST, IMAGE_CACHE);
   const kb = (p) => Math.round(fs.statSync(p).size / 1024) + 'K';
   console.log('build-web: wrote dist/index.html', kb(DIST_INDEX), '(src', kb(SRC) + ')');
+  const mb = (bytes) => Math.round(bytes / 1e6) + ' MB';
+  console.log(`build-web: ${images.converted} images to WebP, ${mb(images.before)} -> ${mb(images.after)}; left out ${unused} unused images`);
 }
 
-main();
+main().catch((error) => {
+  console.error(error);
+  process.exit(1);
+});

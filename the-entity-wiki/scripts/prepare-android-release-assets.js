@@ -4,7 +4,7 @@ const fs = require('fs');
 const path = require('path');
 
 const ROOT = path.resolve(__dirname, '..');
-const WEB_FULL_SET_DIR = path.join(ROOT, 'web', 'dbd_images', 'cosmetics', 'full_sets');
+const DIST_FULL_SET_DIR = path.join(ROOT, 'dist', 'dbd_images', 'cosmetics', 'full_sets');
 const ANDROID_PUBLIC_ROOT = path.join(ROOT, 'android', 'app', 'src', 'main', 'assets', 'public');
 const ANDROID_FULL_SET_DIR = path.join(ANDROID_PUBLIC_ROOT, 'dbd_images', 'cosmetics', 'full_sets');
 const ASSET_PACK_ROOT = path.join(ROOT, 'android', 'cosmeticsfullsetpack', 'src', 'main', 'assets');
@@ -23,8 +23,8 @@ function main() {
   if (!fs.existsSync(ANDROID_PUBLIC_ROOT)) {
     fail(`Android public assets directory is missing: ${path.relative(ROOT, ANDROID_PUBLIC_ROOT)}. Run "npx cap sync android" first.`);
   }
-  if (!fs.existsSync(WEB_FULL_SET_DIR)) {
-    fail(`Full-set cosmetics source directory is missing: ${path.relative(ROOT, WEB_FULL_SET_DIR)}`);
+  if (!fs.existsSync(DIST_FULL_SET_DIR)) {
+    fail(`Full-set cosmetics source directory is missing: ${path.relative(ROOT, DIST_FULL_SET_DIR)}. Run "npm run build:web" first.`);
   }
 
   if (fs.existsSync(ANDROID_FULL_SET_DIR)) {
@@ -35,7 +35,7 @@ function main() {
   }
 
   ensureDir(path.dirname(ASSET_PACK_FULL_SET_DIR));
-  fs.cpSync(WEB_FULL_SET_DIR, ASSET_PACK_FULL_SET_DIR, { recursive: true });
+  fs.cpSync(DIST_FULL_SET_DIR, ASSET_PACK_FULL_SET_DIR, { recursive: true });
 
   const fullSetFileCount = fs.readdirSync(ASSET_PACK_FULL_SET_DIR).length;
 
